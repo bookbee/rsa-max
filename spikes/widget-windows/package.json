@@ -1,0 +1,13 @@
+{
+  "name": "rsa-max-spike-widget-windows",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Throwaway spike: widget window behaviour on a real desktop (F4). Not application code.",
+  "main": "main.js",
+  "scripts": {
+    "test": "node --test test/",
+    "auto": "node run-auto.mjs",
+    "manual": "node run-manual.mjs"
+  },
+  "comment": "No dependencies of its own: it runs the Electron binary installed by ../m4-memory (electron 45.8.2)."
+}

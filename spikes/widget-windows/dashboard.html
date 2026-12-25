@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'"><title>RSA-max spike</title>
+<style>
+  :root { color-scheme: light dark; --card:#f0f2f5; --muted:#5b6672; }
+  @media (prefers-color-scheme: dark) { :root { --card:#24282e; --muted:#9aa4ae; } }
+  body { margin:0; padding:20px; font:13px/1.4 -apple-system, "Segoe UI", sans-serif; }
+  .tiles { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:12px; }
+  .tile { background:var(--card); border-radius:8px; padding:14px; user-select:none; cursor:grab; touch-action:none; }
+  .tile.dragging { opacity:.5; cursor:grabbing; }
+  .v { font-size:22px; font-weight:600; }
+  .muted { color:var(--muted); }
+  #status { margin-top:14px; min-height:1.4em; }
+</style></head>
+<body>
+  <h2 style="margin:0">Drag-to-pin test</h2>
+  <p class="muted">Drag a tile outside this window and release it on the desktop, or use its Pin button.</p>
+  <fieldset><legend>Drag method</legend>
+    <label><input type="radio" name="m" value="pointer" checked> A: pointer capture</label>
+    <label><input type="radio" name="m" value="html5"> B: HTML5 drag and drop</label>
+  </fieldset>
+  <div class="tiles" id="tiles"></div>
+  <div id="status" class="muted"></div>
+  <script src="dashboard.js"></script>
+</body>
+</html>

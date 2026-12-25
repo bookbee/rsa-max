@@ -1,0 +1,277 @@
+{
+  "phase": 1,
+  "checks": [
+    {
+      "id": "W1",
+      "req": "F4-R7",
+      "name": "Keep on top: widget stays above a focused, overlapping normal window",
+      "pass": true,
+      "details": {
+        "widget": {
+          "z": 31,
+          "layer": 3,
+          "bounds": {
+            "x": 100,
+            "y": 139,
+            "width": 220,
+            "height": 120
+          }
+        },
+        "main": {
+          "z": 32,
+          "layer": 0,
+          "bounds": {
+            "x": 40,
+            "y": 79,
+            "width": 901,
+            "height": 601
+          }
+        }
+      }
+    },
+    {
+      "id": "W2",
+      "req": "F4-R7",
+      "name": "Keep on top off: the focused normal window can cover the widget",
+      "pass": true,
+      "details": {
+        "widget": {
+          "z": 32,
+          "layer": 0,
+          "bounds": {
+            "x": 100,
+            "y": 139,
+            "width": 220,
+            "height": 120
+          }
+        },
+        "main": {
+          "z": 31,
+          "layer": 0,
+          "bounds": {
+            "x": 40,
+            "y": 79,
+            "width": 900,
+            "height": 600
+          }
+        }
+      }
+    },
+    {
+      "id": "W3",
+      "req": "F4-R5",
+      "name": "Mixed scaling: a widget is 220x120 points on both the 2x and the 1x display",
+      "pass": true,
+      "details": {
+        "primaryScale": 2,
+        "externalScale": 1,
+        "onPrimary": {
+          "x": 100,
+          "y": 139,
+          "width": 220,
+          "height": 120
+        },
+        "onExternal": {
+          "x": 2760,
+          "y": 598,
+          "width": 220,
+          "height": 120
+        }
+      }
+    },
+    {
+      "id": "W4",
+      "req": "F4-R5",
+      "name": "Mixed scaling: moving a widget between displays keeps it 220x120 points",
+      "pass": true,
+      "details": {
+        "onPrimary": {
+          "x": 400,
+          "y": 339,
+          "width": 220,
+          "height": 120
+        },
+        "backOnExternal": {
+          "x": 2760,
+          "y": 598,
+          "width": 220,
+          "height": 120
+        }
+      }
+    },
+    {
+      "id": "W8",
+      "req": "F4-R9",
+      "name": "Observation: a widget created straddling the two displays stays where it was put",
+      "pass": true,
+      "details": {
+        "requested": {
+          "x": 1700,
+          "y": 273,
+          "width": 220,
+          "height": 120
+        },
+        "os": {
+          "x": 1366,
+          "y": 273,
+          "width": 220,
+          "height": 120
+        },
+        "stillStraddling": false
+      }
+    },
+    {
+      "id": "W5",
+      "req": "F4-R21",
+      "name": "Hide all removes every widget from screen; Show all brings them back in place",
+      "pass": true,
+      "details": {
+        "hiddenOnScreen": 0,
+        "restored": [
+          {
+            "x": 100,
+            "y": 139,
+            "width": 220,
+            "height": 120
+          },
+          {
+            "x": 2760,
+            "y": 598,
+            "width": 220,
+            "height": 120
+          },
+          {
+            "x": 1808,
+            "y": 995,
+            "width": 220,
+            "height": 120
+          },
+          {
+            "x": 1366,
+            "y": 273,
+            "width": 220,
+            "height": 120
+          }
+        ]
+      }
+    },
+    {
+      "id": "W6",
+      "req": "F1-R11",
+      "name": "Dock icon stays visible with widgets on all Spaces",
+      "pass": true,
+      "details": {
+        "dockVisible": true
+      }
+    },
+    {
+      "id": "W7",
+      "req": "F4-R10",
+      "name": "Observation: a window created off-screen without correction",
+      "pass": true,
+      "details": {
+        "requested": {
+          "x": 20000,
+          "y": 20000
+        },
+        "electronBounds": {
+          "x": 3254,
+          "y": 1003,
+          "width": 220,
+          "height": 120
+        },
+        "osBounds": {
+          "x": 3254,
+          "y": 1003,
+          "width": 220,
+          "height": 120
+        }
+      }
+    }
+  ],
+  "displays": [
+    {
+      "id": 1,
+      "primary": true,
+      "internal": true,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1800,
+        "height": 1169
+      },
+      "workArea": {
+        "x": 0,
+        "y": 39,
+        "width": 1800,
+        "height": 1130
+      },
+      "scaleFactor": 2
+    },
+    {
+      "id": 3,
+      "primary": false,
+      "internal": false,
+      "bounds": {
+        "x": 1800,
+        "y": 43,
+        "width": 1920,
+        "height": 1080
+      },
+      "workArea": {
+        "x": 1800,
+        "y": 73,
+        "width": 1920,
+        "height": 1050
+      },
+      "scaleFactor": 1
+    }
+  ],
+  "saved": [
+    {
+      "id": "A",
+      "bounds": {
+        "x": 100,
+        "y": 139,
+        "width": 220,
+        "height": 120
+      },
+      "alwaysOnTop": true
+    },
+    {
+      "id": "B",
+      "bounds": {
+        "x": 2760,
+        "y": 598,
+        "width": 220,
+        "height": 120
+      },
+      "alwaysOnTop": true
+    },
+    {
+      "id": "C",
+      "bounds": {
+        "x": 1808,
+        "y": 995,
+        "width": 220,
+        "height": 120
+      },
+      "alwaysOnTop": false
+    },
+    {
+      "id": "D",
+      "bounds": {
+        "x": 1366,
+        "y": 273,
+        "width": 220,
+        "height": 120
+      },
+      "alwaysOnTop": true
+    }
+  ],
+  "environment": {
+    "electron": "45.8.2",
+    "platform": "darwin",
+    "arch": "arm64"
+  }
+}

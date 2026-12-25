@@ -1,0 +1,150 @@
+{
+  "boundary": 1800,
+  "displays": [
+    {
+      "id": 1,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1800,
+        "height": 1169
+      },
+      "scaleFactor": 2
+    },
+    {
+      "id": 3,
+      "bounds": {
+        "x": 1800,
+        "y": 43,
+        "width": 1920,
+        "height": 1080
+      },
+      "scaleFactor": 1
+    }
+  ],
+  "cases": [
+    {
+      "label": "20 px across",
+      "requested": {
+        "x": 1600,
+        "y": 339
+      },
+      "afterCreate": {
+        "x": 1600,
+        "y": 339,
+        "width": 220,
+        "height": 120
+      },
+      "afterShow": {
+        "electron": {
+          "x": 1366,
+          "y": 339,
+          "width": 220,
+          "height": 120
+        },
+        "os": {
+          "x": 1366,
+          "y": 339,
+          "width": 220,
+          "height": 120
+        }
+      },
+      "afterSetPosition": {
+        "electron": {
+          "x": 1546,
+          "y": 339,
+          "width": 220,
+          "height": 120
+        },
+        "os": {
+          "x": 1546,
+          "y": 339,
+          "width": 220,
+          "height": 120
+        }
+      }
+    },
+    {
+      "label": "half across",
+      "requested": {
+        "x": 1690,
+        "y": 339
+      },
+      "afterCreate": {
+        "x": 1690,
+        "y": 339,
+        "width": 220,
+        "height": 120
+      },
+      "afterShow": {
+        "electron": {
+          "x": 1366,
+          "y": 339,
+          "width": 220,
+          "height": 120
+        },
+        "os": {
+          "x": 1366,
+          "y": 339,
+          "width": 220,
+          "height": 120
+        }
+      },
+      "afterSetPosition": {
+        "electron": {
+          "x": 1546,
+          "y": 339,
+          "width": 220,
+          "height": 120
+        },
+        "os": {
+          "x": 1546,
+          "y": 339,
+          "width": 220,
+          "height": 120
+        }
+      }
+    },
+    {
+      "label": "mostly across",
+      "requested": {
+        "x": 1780,
+        "y": 339
+      },
+      "afterCreate": {
+        "x": 1780,
+        "y": 339,
+        "width": 220,
+        "height": 120
+      },
+      "afterShow": {
+        "electron": {
+          "x": 1800,
+          "y": 339,
+          "width": 220,
+          "height": 120
+        },
+        "os": {
+          "x": 1800,
+          "y": 339,
+          "width": 220,
+          "height": 120
+        }
+      },
+      "afterSetPosition": {
+        "electron": {
+          "x": 1780,
+          "y": 339,
+          "width": 220,
+          "height": 120
+        },
+        "os": {
+          "x": 1780,
+          "y": 339,
+          "width": 220,
+          "height": 120
+        }
+      }
+    }
+  ]
+}

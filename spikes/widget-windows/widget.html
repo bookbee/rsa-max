@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'"><title>widget</title>
+<style>
+  :root { color-scheme: light dark; --bg:#ffffff; --muted:#5b6672; --hl:#ffd54f; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1d2026; --muted:#9aa4ae; } }
+  html, body { margin:0; height:100%; }
+  body { font:13px/1.4 -apple-system, "Segoe UI", sans-serif; background:var(--bg); -webkit-app-region: drag; user-select:none; overflow:hidden; }
+  .wrap { padding:10px 12px; height:100%; box-sizing:border-box; display:flex; flex-direction:column; transition: box-shadow .2s; }
+  .wrap.hl { box-shadow: inset 0 0 0 3px var(--hl); }
+  .top { display:flex; justify-content:space-between; color:var(--muted); }
+  .menu { -webkit-app-region: no-drag; border:0; background:none; font-size:16px; line-height:1; cursor:pointer; color:inherit; }
+  .v { font-size:24px; font-weight:600; -webkit-app-region: no-drag; align-self:flex-start; cursor:default; }
+  .muted { color:var(--muted); font-size:11px; margin-top:auto; }
+</style></head>
+<body>
+  <div class="wrap" id="wrap">
+    <div class="top"><span id="title"></span><button class="menu" id="menu" aria-label="Widget menu">⋯</button></div>
+    <div class="v" id="value" title="Double-click to open RSA-max"></div>
+    <div class="muted" id="asof"></div>
+  </div>
+  <script src="widget.js"></script>
+</body>
+</html>
