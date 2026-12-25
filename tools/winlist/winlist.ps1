@@ -1,9 +1,10 @@
 # Prints visible top-level windows front to back as JSON, as the Windows window manager sees them.
 # Output: {"platform":"win32","dpiAware":true,"windows":[{"z":0,"id":"<HWND>","pid":1,"minimized":false,
-#          "topmost":false,"toolWindow":false,"dpi":96,"bounds":{"X":0,"Y":0,"Width":0,"Height":0}}]}
-# Bounds are physical pixels (visible frame, from DWM). The test helper converts them to Electron's
-# coordinates with screen.screenToDipRect. Windows that are cloaked (other virtual desktops) are skipped.
-# NOT YET RUN: written on macOS; first run is pending a Windows machine or CI runner (F0-T11).
+#          "topmost":false,"toolWindow":false,"dpi":96,"bounds":{...},"frame":{...}}]}
+# bounds: the window rectangle (GetWindowRect), which includes the invisible resize border, as
+#         Electron's getBounds() does. frame: the visible frame (DWM extended frame bounds).
+# Both are physical pixels; the test helper converts them to Electron's coordinates.
+# Windows that are cloaked (other virtual desktops) are skipped.
 $ErrorActionPreference = 'Stop'
 
 Add-Type -TypeDefinition @'
@@ -24,6 +25,8 @@ public static class RsaWinList {
   [DllImport("user32.dll", EntryPoint = "GetWindowLongPtrW")] static extern IntPtr GetWindowLongPtr(IntPtr hWnd, int index);
   [DllImport("user32.dll")] static extern uint GetDpiForWindow(IntPtr hWnd);
   [DllImport("user32.dll")] static extern bool SetProcessDpiAwarenessContext(IntPtr value);
+  [DllImport("user32.dll")] static extern IntPtr GetThreadDpiAwarenessContext();
+  [DllImport("user32.dll")] static extern int GetAwarenessFromDpiAwarenessContext(IntPtr value);
   [DllImport("dwmapi.dll")] static extern int DwmGetWindowAttribute(IntPtr hWnd, int attribute, out RECT value, int size);
   [DllImport("dwmapi.dll")] static extern int DwmGetWindowAttribute(IntPtr hWnd, int attribute, out int value, int size);
 
@@ -34,8 +37,10 @@ public static class RsaWinList {
   const int DWMWA_CLOAKED = 14;
 
   public static string List() {
-    // Per-monitor DPI awareness v2, so coordinates are real pixels rather than scaled guesses.
-    bool dpiAware = SetProcessDpiAwarenessContext(new IntPtr(-4));
+    // Per-monitor DPI awareness, so coordinates are real pixels rather than scaled guesses. The call
+    // fails if the process is already aware, so check the resulting awareness instead (2 = per monitor).
+    SetProcessDpiAwarenessContext(new IntPtr(-4));
+    bool dpiAware = GetAwarenessFromDpiAwarenessContext(GetThreadDpiAwarenessContext()) == 2;
     var json = new StringBuilder();
     json.Append("{\"platform\":\"win32\",\"dpiAware\":").Append(dpiAware ? "true" : "false").Append(",\"windows\":[");
     int z = 0;
@@ -44,9 +49,9 @@ public static class RsaWinList {
       int cloaked;
       if (DwmGetWindowAttribute(hWnd, DWMWA_CLOAKED, out cloaked, 4) == 0 && cloaked != 0) return true;
       RECT r;
-      if (DwmGetWindowAttribute(hWnd, DWMWA_EXTENDED_FRAME_BOUNDS, out r, Marshal.SizeOf(typeof(RECT))) != 0) {
-        GetWindowRect(hWnd, out r);
-      }
+      GetWindowRect(hWnd, out r);
+      RECT f;
+      if (DwmGetWindowAttribute(hWnd, DWMWA_EXTENDED_FRAME_BOUNDS, out f, Marshal.SizeOf(typeof(RECT))) != 0) f = r;
       uint pid;
       GetWindowThreadProcessId(hWnd, out pid);
       long ex = GetWindowLongPtr(hWnd, GWL_EXSTYLE).ToInt64();
@@ -59,7 +64,9 @@ public static class RsaWinList {
         .Append(",\"toolWindow\":").Append((ex & WS_EX_TOOLWINDOW) != 0 ? "true" : "false")
         .Append(",\"dpi\":").Append(GetDpiForWindow(hWnd))
         .Append(",\"bounds\":{\"X\":").Append(r.Left).Append(",\"Y\":").Append(r.Top)
-        .Append(",\"Width\":").Append(r.Right - r.Left).Append(",\"Height\":").Append(r.Bottom - r.Top).Append("}}");
+        .Append(",\"Width\":").Append(r.Right - r.Left).Append(",\"Height\":").Append(r.Bottom - r.Top).Append('}')
+        .Append(",\"frame\":{\"X\":").Append(f.Left).Append(",\"Y\":").Append(f.Top)
+        .Append(",\"Width\":").Append(f.Right - f.Left).Append(",\"Height\":").Append(f.Bottom - f.Top).Append("}}");
       z++;
       return true;
     }, IntPtr.Zero);

@@ -18,8 +18,11 @@ export interface OsWindow {
   /** macOS CGWindowID or Windows HWND, as a decimal string. */
   readonly id: string;
   readonly pid: number;
-  /** Raw bounds: points on macOS, physical pixels on Windows. */
+  /** Raw bounds: points on macOS; physical pixels on Windows, including the invisible resize border
+   *  (as Electron's getBounds does). */
   readonly bounds: Rect;
+  /** Windows only: the visible frame without the invisible border, in physical pixels. */
+  readonly frame: Rect | null;
   /** Kept above normal windows: macOS layer above 0, or the Windows topmost style. */
   readonly topmost: boolean;
   /** macOS window layer (0 normal, 3 floating). Null on Windows. */
@@ -56,6 +59,7 @@ export function parseMacOutput(json: string): OsWindow[] {
     id: String(w.id),
     pid: w.pid,
     bounds: rect(w.bounds),
+    frame: null,
     topmost: w.layer > 0,
     layer: w.layer,
     toolWindow: null,
@@ -77,6 +81,7 @@ export function parseWindowsOutput(json: string): OsWindow[] {
       toolWindow: boolean;
       dpi: number;
       bounds?: RawBounds;
+      frame?: RawBounds;
     }[];
   };
   if (data.platform !== 'win32') throw new Error('winlist: expected Windows output');
@@ -87,6 +92,7 @@ export function parseWindowsOutput(json: string): OsWindow[] {
     id: w.id,
     pid: w.pid,
     bounds: rect(w.bounds),
+    frame: w.frame ? rect(w.frame) : null,
     topmost: w.topmost,
     layer: null,
     toolWindow: w.toolWindow,
