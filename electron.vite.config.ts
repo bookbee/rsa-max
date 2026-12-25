@@ -1,13 +1,15 @@
 import { resolve } from 'node:path';
 import { defineConfig, loadEnv } from 'electron-vite';
 import react from '@vitejs/plugin-react';
+import type { Plugin } from 'vite';
 import { checkEnv } from './scripts/check-env.mjs';
+import { contentSecurityPolicy } from './src/main/windows/security';
 
 const shared = resolve(__dirname, 'src/shared');
 
 // Modes: `electron-vite dev` (development) and `--mode test` make a test build;
 // `electron-vite build` (production) makes a production build and needs the Google variables.
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ command, mode }) => {
   const isTestBuild = mode !== 'production';
   const env = { ...loadEnv(mode, __dirname, 'RSA_'), ...pickRsaVars(process.env) };
   if (!isTestBuild) {
@@ -47,7 +49,8 @@ export default defineConfig(({ mode }) => {
       root: resolve(__dirname, 'src/renderer'),
       define: flags,
       resolve: { alias: { '@shared': shared } },
-      plugins: [react()],
+      // The dev server needs a looser policy for hot reload; every built page, test or production, gets the strict one.
+      plugins: [react(), cspMetaTag(command === 'serve' ? 'development' : 'production')],
       build: {
         minify: true,
         rolldownOptions: {
@@ -68,4 +71,21 @@ function pickRsaVars(source: NodeJS.ProcessEnv): Record<string, string> {
     if (key.startsWith('RSA_') && value !== undefined) out[key] = value;
   }
   return out;
+}
+
+/** Adds the Content Security Policy as the first element of every page's <head> (foundation plan §4). */
+function cspMetaTag(policyMode: 'production' | 'development'): Plugin {
+  return {
+    name: 'rsa-csp-meta',
+    transformIndexHtml: {
+      order: 'pre',
+      handler: () => [
+        {
+          tag: 'meta',
+          attrs: { 'http-equiv': 'Content-Security-Policy', content: contentSecurityPolicy(policyMode) },
+          injectTo: 'head-prepend',
+        },
+      ],
+    },
+  };
 }

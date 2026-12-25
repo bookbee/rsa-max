@@ -102,8 +102,10 @@ Every window comes from one factory, `createSecureWindow(kind, options)`, which 
 The factory also:
 - blocks `will-navigate` to anything but the app's own pages;
 - denies `setWindowOpenHandler`; external links go through `shell.openExternal` after an allow-list check (`https:` only, listed hosts);
+  - **Assumption (F0-T06):** the list is empty in production until the app has external links (`[PLACEHOLDER: hosts for in-app links]`). Test builds allow `example.com` only, a domain reserved for testing, so F1-AC11 can be tested end to end. The list is in `src/main/windows/linkPolicy.ts`.
 - denies all permission requests (camera, notifications and so on) by default;
 - sets a Content Security Policy on every page: `default-src 'self'`, no remote scripts, no `unsafe-eval`.
+  - Built pages (test and production) get the strict policy as a `<meta>` tag added at build time. Only the dev server adds `'unsafe-inline'` and a localhost websocket, which hot reload needs.
 
 Packaged builds also set Electron fuses (see the F5 plan):
 - RunAsNode off;

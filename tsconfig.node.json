@@ -8,11 +8,9 @@
     "scripts/**/*",
     "electron.vite.config.ts",
     "vitest.config.ts",
-    "playwright.config.ts",
     "src/main/**/*",
     "src/preload/**/*",
     "src/shared/**/*",
-    "test/**/*",
-    "e2e/**/*"
+    "test/**/*"
   ]
 }
