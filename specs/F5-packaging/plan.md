@@ -49,7 +49,7 @@ electron-vite builds the bundles, and electron-builder packages them (foundation
 
 | Workflow | Trigger | Jobs |
 |---|---|---|
-| `ci.yml` | Every push and pull request | Matrix of `macos-14` (Apple Silicon) and `windows-latest`: `npm ci`, lint, type check, unit tests, test build, Playwright end-to-end tests. A separate job runs gitleaks over the full history |
+| `ci.yml` | Pushes to `main` and `develop`, pull requests, manual runs | Matrix of `macos-latest` (Apple Silicon; `macos-14` was retired, changed in F0-T12) and `windows-latest`: `npm ci`, lint, type check, unit tests, test build, Playwright end-to-end tests. A separate job runs gitleaks over the full history |
 | `release.yml` | Manual (`workflow_dispatch`) or a version tag | Matrix of macOS and Windows: production build → package → sign → notarise (macOS) → package checks → upload installers, size report and source maps as artefacts |
 
 - `release.yml` runs in a GitHub **environment** called `release`, with required reviewers, so signing secrets are only available to approved runs.

@@ -1,0 +1,12 @@
+# Keep LF line endings in every checkout, Windows included, so formatting checks and scripts behave
+# the same on all platforms (found by the first CI run: Windows checked files out with CRLF).
+* text=auto eol=lf
+
+# Binary files: never touch.
+*.png binary
+*.ico binary
+*.icns binary
+*.jpg binary
+*.gif binary
+*.woff binary
+*.woff2 binary

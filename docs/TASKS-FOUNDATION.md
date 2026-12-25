@@ -105,7 +105,7 @@
 - **Satisfies:** F5-R6 (CI part); F5-AC5 (gitleaks).
 - **Blocked by:** the company GitHub repository (yours, before gate 4).
 - **Do:** `.github/workflows/ci.yml`:
-  - a matrix of `macos-14` and `windows-latest` running `npm ci`, lint, type check, unit tests, test build and end-to-end tests;
+  - a matrix of `macos-latest` and `windows-latest` (*changed in F0-T12:* `macos-14` was retired by GitHub) running `npm ci`, lint, type check, unit tests, test build and end-to-end tests;
   - a separate gitleaks job over the full history;
   - actions pinned to commit SHAs.
 - **Verify:** the workflow passes on both runners on the first push, which you trigger; gitleaks reports nothing on the existing history.
