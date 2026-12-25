@@ -1,9 +1,10 @@
-import { _electron as electron, expect, test } from '@playwright/test';
+import { expect, test } from '@playwright/test';
+import { launchApp } from './helpers/launch';
 
 test('the app starts and shows the main window', async () => {
-  const app = await electron.launch({ args: ['.'] });
+  const launched = await launchApp();
   try {
-    const window = await app.firstWindow();
+    const window = launched.page;
     await expect(window).toHaveTitle('RSA-max');
     await expect(window.getByRole('heading', { level: 1 })).toHaveText('RSA-max');
 
@@ -14,6 +15,6 @@ test('the app starts and shows the main window', async () => {
     }));
     expect(nodeGlobals).toEqual({ require: 'undefined', process: 'undefined' });
   } finally {
-    await app.close();
+    await launched.close();
   }
 });

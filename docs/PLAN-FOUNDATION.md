@@ -173,6 +173,14 @@ Packaged builds also set Electron fuses (see the F5 plan):
 - `RSA_MOCK_SCENARIO` sets the mock data's behaviour: `normal`, `slow`, `fail:<section>` or `stale`.
 - `RSA_TEST_CLOCK` shifts the app's clock (session expiry, greetings, staleness).
 - `RSA_USER_DATA` points `userData` at a temporary folder, so every test starts clean.
+- *Details from F0-T10* (`src/main/app/testControls.ts`, `src/main/app/clock.ts`):
+  - `RSA_TEST_CLOCK` takes a shift (`+7d`, `-30m`, `+7d2h30m`; units d, h, m, s) or a date and time to start from (`2026-12-25T09:00`, local unless a zone is given); either way the clock keeps running;
+  - `RSA_USER_DATA` must be an absolute path; it also moves the session data, logs and crash dumps into that folder;
+  - `RSA_MOCK_SCENARIO` also accepts `fail-after-first` (from the F3 plan);
+  - an invalid value never stops the app: it is ignored with a warning in the log (a bad scenario falls back to `normal`, so a demo still starts);
+  - the startup log records the settings in use, but never the folder path;
+  - production bundles contain only the `RSA_MOCK_SCENARIO` reader; the other switches and the shifted clock are removed (checked by searching the production bundle; F5-T03 makes this an automatic package check);
+  - every end-to-end test launches through `e2e/helpers/launch.ts`, which gives each run its own empty folder and deletes it afterwards.
 
 Every acceptance criterion maps to at least one test or manual record (M5). Each feature plan lists the mapping.
 

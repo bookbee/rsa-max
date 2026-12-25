@@ -1,10 +1,10 @@
-import { _electron as electron, expect, test } from '@playwright/test';
+import { expect, test } from '@playwright/test';
+import { launchApp } from './helpers/launch';
 
 test('the main window reaches the backend only through the typed API', async () => {
-  const app = await electron.launch({ args: ['.'] });
+  const launched = await launchApp();
   try {
-    const page = await app.firstWindow();
-    await page.waitForLoadState('domcontentloaded');
+    const { page } = launched;
 
     const info = await page.evaluate(() => window.rsa.app.info());
     expect(info).toEqual({
@@ -28,6 +28,6 @@ test('the main window reaches the backend only through the typed API', async () 
     );
     expect(extra).toMatchObject({ ok: false, error: { code: 'invalidRequest' } });
   } finally {
-    await app.close();
+    await launched.close();
   }
 });

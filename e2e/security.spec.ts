@@ -1,14 +1,16 @@
 // F1-AC11 for the main window (splash and widget windows are added in F1-T10 and F4-T03).
-import { _electron as electron, expect, test } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 import type { ElectronApplication, Page } from '@playwright/test';
+import { launchApp } from './helpers/launch';
+import type { LaunchedApp } from './helpers/launch';
 
+let launched: LaunchedApp;
 let app: ElectronApplication;
 let page: Page;
 
 test.beforeEach(async () => {
-  app = await electron.launch({ args: ['.'] });
-  page = await app.firstWindow();
-  await page.waitForLoadState('domcontentloaded');
+  launched = await launchApp();
+  ({ app, page } = launched);
   // Record shell.openExternal calls instead of opening a real browser.
   await app.evaluate(({ shell }) => {
     const opened: string[] = [];
@@ -21,7 +23,7 @@ test.beforeEach(async () => {
 });
 
 test.afterEach(async () => {
-  await app.close();
+  await launched.close();
 });
 
 const opened = (): Promise<string[]> =>
