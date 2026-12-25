@@ -1,6 +1,6 @@
 # RSA-max: foundation tasks (F0)
 
-- Status: **Draft (gate 3)**, awaiting review, 2026-12-25
+- Status: **Approved (gate 3)**, 2026-12-25
 - Plan: [PLAN-FOUNDATION.md](PLAN-FOUNDATION.md) · Feature tasks: [F1](../specs/F1-app-shell/tasks.md), [F2](../specs/F2-google-sso/tasks.md), [F3](../specs/F3-welcome-dashboard/tasks.md), [F4](../specs/F4-pin-to-desktop/tasks.md), [F5](../specs/F5-packaging/tasks.md)
 
 ## How tasks work (all task files)

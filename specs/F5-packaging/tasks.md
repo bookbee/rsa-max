@@ -1,6 +1,6 @@
 # F5: Packaging, tasks
 
-- Status: **Draft (gate 3)**, awaiting review, 2026-12-25
+- Status: **Approved (gate 3)**, 2026-12-25
 - Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md) · Rules for all tasks: [TASKS-FOUNDATION.md](../../docs/TASKS-FOUNDATION.md#how-tasks-work-all-task-files)
 - Branch: `feat/F5-packaging` · Depends on: F0 (CI from F0-T12); the installers need F1–F4 for the smoke check
 

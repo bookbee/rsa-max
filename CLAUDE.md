@@ -17,7 +17,7 @@ RSA-max is the Electron desktop member of the RSA app family. It shows business 
 
 ## Current state
 
-Gate 1 (specs) approved 2026-12-25; gate 2 (plans) approved 2026-12-25. There is no application code and no root `package.json` yet. The planned toolchain and commands are in [docs/PLAN-FOUNDATION.md](docs/PLAN-FOUNDATION.md) (§1, §9): copy the commands here once the project is scaffolded and they actually work. `spikes/` holds throwaway prototypes with their own `package.json` and README; they are not application code.
+Gate 1 (specs) approved 2026-12-25; gate 2 (plans) and gate 3 (tasks, [docs/TASKS-FOUNDATION.md](docs/TASKS-FOUNDATION.md) and `specs/<id>/tasks.md`) approved 2026-12-25; build starts at F0-T01. There is no application code and no root `package.json` yet. The planned toolchain and commands are in [docs/PLAN-FOUNDATION.md](docs/PLAN-FOUNDATION.md) (§1, §9): copy the commands here once the project is scaffolded and they actually work. `spikes/` holds throwaway prototypes with their own `package.json` and README; they are not application code.
 
 ## Workflow: spec-driven development
 
