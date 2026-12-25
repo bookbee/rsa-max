@@ -125,6 +125,13 @@ Packaged builds also set Electron fuses (see the F5 plan):
 - **Debounced saving:** bursts of changes (dragging, resizing) are written once after 500 ms of quiet, and flushed on quit.
 - **Versioning:** every file has a version field. Pure, unit-tested migration functions upgrade old versions. A newer or unreadable file is renamed to `<file>.corrupt-<timestamp>`, logged, and replaced with defaults. The app never crashes on a bad file.
 - **Session file:** encrypted with `safeStorage`, and never written if encryption is unavailable (F2-R10).
+- *Details from F0-T08* (`src/main/storage/`):
+  - the temporary file is flushed to disk before the rename and created readable by the user only (0600 on macOS);
+  - on Windows the rename is retried briefly if another program (antivirus, indexer) holds the file;
+  - a synchronous variant exists for the last save on quit;
+  - set-aside files are named `<file>.corrupt-20261225T103000123Z` (no colons, which Windows forbids), with `-1`, `-2` added rather than overwriting an earlier copy;
+  - logs carry file names only, never folders (they contain the user name) or contents;
+  - widget-specific checks from the spike's `store.js` (skipping single bad entries) move to F4-T02, built on these utilities.
 
 ## 6. Logging and redaction (F2-R12, M6)
 
