@@ -1,0 +1,9 @@
+{
+  "name": "rsa-max",
+  "version": "0.1.0",
+  "private": true,
+  "description": "RSA-max: Electron desktop app for business data with pinnable desktop widgets (proof of concept).",
+  "engines": {
+    "node": ">=22.12"
+  }
+}
