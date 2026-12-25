@@ -18,7 +18,9 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "npm run build && playwright test"
+    "test:e2e": "npm run build:test && playwright test",
+    "build:test": "electron-vite build --mode test",
+    "check-env": "node scripts/check-env.mjs"
   },
   "dependencies": {
     "react": "19.3.1",

@@ -3,6 +3,8 @@
 import { join } from 'node:path';
 import { app, BrowserWindow } from 'electron';
 import { APP_NAME } from '@shared/appInfo';
+import { RSA_TEST_BUILD } from '@shared/buildFlags';
+import { isGoogleConfigured } from './config';
 
 function rendererUrl(page: 'main' | 'widget' | 'splash'): { url: string } | { file: string } {
   const devServer = process.env['ELECTRON_RENDERER_URL'];
@@ -31,6 +33,11 @@ async function createMainWindow(): Promise<BrowserWindow> {
   else await win.loadFile(target.file);
   return win;
 }
+
+// Replaced by the redacting logger in F0-T09. Logs no configuration values.
+console.info(
+  `${APP_NAME}: ${RSA_TEST_BUILD ? 'test' : 'production'} build, Google sign-in ${isGoogleConfigured() ? 'configured' : 'not configured'}`,
+);
 
 app
   .whenReady()

@@ -162,7 +162,9 @@ These go into CLAUDE.md once the project is scaffolded.
 
 ```sh
 npm run dev                 # app with hot reload (test build, so the test provider is available)
-npm run build               # production bundles
+npm run build               # production bundles (stops if a Google variable is missing)
+npm run build:test          # test bundles (no Google variables needed; added in F0-T05)
+npm run check-env           # checks .env or the environment (added in F0-T05)
 npm run lint                # ESLint
 npm run typecheck           # tsc --noEmit for main, preload, renderer
 npm test                    # all unit and integration tests
