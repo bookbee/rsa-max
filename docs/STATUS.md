@@ -1,0 +1,103 @@
+# RSA-max: status
+
+Last updated: 2026-12-25. Gate reached: **1 (Spec), approved 2026-12-25.** Next: gate 2 (Plan).
+
+Legend. Spec: Draft, Approved, Changed (re-review needed). Build: Not started, In progress, Done. Test evidence: a link to an automated test or to a dated manual-check record, with the platform (macOS or Windows). Leave it as "None" until a check has actually been run.
+
+## Requirements
+
+| Feature | Requirement | Spec status | Build status | Test evidence | Owner |
+|---|---|---|---|---|---|
+| F1: App shell | F1-R1 | Approved | Not started | None | RSA team |
+| F1: App shell | F1-R2 | Approved | Not started | None | RSA team |
+| F1: App shell | F1-R3 | Approved | Not started | None | RSA team |
+| F1: App shell | F1-R4 | Approved | Not started | None | RSA team |
+| F1: App shell | F1-R5 | Approved | Not started | None | RSA team |
+| F1: App shell | F1-R6 | Approved | Not started | None | RSA team |
+| F1: App shell | F1-R7 | Approved | Not started | None | RSA team |
+| F1: App shell | F1-R8 | Approved | Not started | None | RSA team |
+| F1: App shell | F1-R9 | Approved | Not started | None | RSA team |
+| F1: App shell | F1-R10 | Approved | Not started | None | RSA team |
+| F1: App shell | F1-R11 | Approved | Not started | None | RSA team |
+| F1: App shell | F1-R12 | Approved | Not started | None | RSA team |
+| F1: App shell | F1-R13 | Approved | Not started | None | RSA team |
+| F1: App shell | F1-R14 | Approved | Not started | None | RSA team |
+| F2: Google SSO | F2-R1 | Approved | Not started | None | RSA team |
+| F2: Google SSO | F2-R2 | Approved | Not started | None | RSA team |
+| F2: Google SSO | F2-R3 | Approved | Not started | None | RSA team |
+| F2: Google SSO | F2-R4 | Approved | Not started | None | RSA team |
+| F2: Google SSO | F2-R5 | Approved | Not started | None | RSA team |
+| F2: Google SSO | F2-R6 | Approved | Not started | None | RSA team |
+| F2: Google SSO | F2-R7 | Approved | Not started | None | RSA team |
+| F2: Google SSO | F2-R8 | Approved | Not started | None | RSA team |
+| F2: Google SSO | F2-R9 | Approved | Not started | None | RSA team |
+| F2: Google SSO | F2-R10 | Approved | Not started | None | RSA team |
+| F2: Google SSO | F2-R11 | Approved | Not started | None | RSA team |
+| F2: Google SSO | F2-R12 | Approved | Not started | None | RSA team |
+| F2: Google SSO | F2-R13 | Approved | Not started | None | RSA team |
+| F2: Google SSO | F2-R14 | Approved | Not started | None | RSA team |
+| F2: Google SSO | F2-R15 | Approved | Not started | None | RSA team |
+| F3: Welcome dashboard | F3-R1 | Approved | Not started | None | RSA team |
+| F3: Welcome dashboard | F3-R2 | Approved | Not started | None | RSA team |
+| F3: Welcome dashboard | F3-R3 | Approved | Not started | None | RSA team |
+| F3: Welcome dashboard | F3-R4 | Approved | Not started | None | RSA team |
+| F3: Welcome dashboard | F3-R5 | Approved | Not started | None | RSA team |
+| F3: Welcome dashboard | F3-R6 | Approved | Not started | None | RSA team |
+| F3: Welcome dashboard | F3-R7 | Approved | Not started | None | RSA team |
+| F3: Welcome dashboard | F3-R8 | Approved | Not started | None | RSA team |
+| F3: Welcome dashboard | F3-R9 | Approved | Not started | None | RSA team |
+| F3: Welcome dashboard | F3-R10 | Approved | Not started | None | RSA team |
+| F3: Welcome dashboard | F3-R11 | Approved | Not started | None | RSA team |
+| F3: Welcome dashboard | F3-R12 | Approved | Not started | None | RSA team |
+| F3: Welcome dashboard | F3-R13 | Approved | Not started | None | RSA team |
+| F3: Welcome dashboard | F3-R14 | Approved | Not started | None | RSA team |
+| F4: Pin to desktop | F4-R1 | Approved | Not started | None | RSA team |
+| F4: Pin to desktop | F4-R2 | Approved | Not started | None | RSA team |
+| F4: Pin to desktop | F4-R3 | Approved | Not started | None | RSA team |
+| F4: Pin to desktop | F4-R4 | Approved | Not started | None | RSA team |
+| F4: Pin to desktop | F4-R5 | Approved | Not started | None | RSA team |
+| F4: Pin to desktop | F4-R6 | Approved | Not started | None | RSA team |
+| F4: Pin to desktop | F4-R7 | Approved | Not started | None | RSA team |
+| F4: Pin to desktop | F4-R8 | Approved | Not started | None | RSA team |
+| F4: Pin to desktop | F4-R9 | Approved | Not started | None | RSA team |
+| F4: Pin to desktop | F4-R10 | Approved | Not started | None | RSA team |
+| F4: Pin to desktop | F4-R11 | Approved | Not started | None | RSA team |
+| F4: Pin to desktop | F4-R12 | Approved | Not started | None | RSA team |
+| F4: Pin to desktop | F4-R13 | Approved | Not started | None | RSA team |
+| F4: Pin to desktop | F4-R14 | Approved | Not started | None | RSA team |
+| F4: Pin to desktop | F4-R15 | Approved | Not started | None | RSA team |
+| F4: Pin to desktop | F4-R16 | Approved | Not started | None | RSA team |
+| F4: Pin to desktop | F4-R17 | Approved | Not started | None | RSA team |
+| F4: Pin to desktop | F4-R18 | Approved | Not started | None | RSA team |
+| F4: Pin to desktop | F4-R19 | Approved | Not started | None | RSA team |
+| F4: Pin to desktop | F4-R20 | Approved | Not started | None | RSA team |
+| F4: Pin to desktop | F4-R21 | Approved | Not started | None | RSA team |
+| F5: Packaging | F5-R1 | Approved | Not started | None | RSA team |
+| F5: Packaging | F5-R2 | Approved | Not started | None | RSA team |
+| F5: Packaging | F5-R3 | Approved | Not started | None | RSA team |
+| F5: Packaging | F5-R4 | Approved | Not started | None | RSA team |
+| F5: Packaging | F5-R5 | Approved | Not started | None | RSA team |
+| F5: Packaging | F5-R6 | Approved | Not started | None | RSA team |
+| F5: Packaging | F5-R7 | Approved | Not started | None | RSA team |
+| F5: Packaging | F5-R8 | Approved | Not started | None | RSA team |
+| F5: Packaging | F5-R9 | Approved | Not started | None | RSA team |
+| F5: Packaging | F5-R10 | Approved | Not started | None | RSA team |
+
+## Measures of success
+
+| Measure | Target | Status | Evidence | Owner |
+|---|---|---|---|---|
+| M1 First-time user pins a widget | At least 4 of 5 participants under 60 s | Not measured | None | RSA team |
+| M2 Widgets restored after restart | 100% with unchanged displays | Not measured | None | RSA team |
+| M3 Cold start to dashboard, signed in | Under 5 s on reference hardware (PRODUCT.md §5.1) | Not measured | None | RSA team |
+| M4 Memory with 5 widgets | Under 600 MB, at risk; memory test due before F4 planning | Not measured | None | RSA team |
+| M5 Acceptance criteria covered | 100% | 0 of 71 acceptance criteria covered | This file | RSA team |
+| M6 Tokens or secrets found | Zero | Not measured | None | RSA team |
+
+## Installer size (F5-R10)
+
+No builds yet.
+
+## Platforms tested
+
+None yet. No code exists.
