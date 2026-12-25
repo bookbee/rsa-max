@@ -16,6 +16,9 @@ import { createLogger } from './logging/logger';
 import { registerRendererLog } from './logging/rendererLog';
 import { createSecureWindow, loadPage, setWindowLogger, windowKindOf } from './windows/secureWindow';
 
+// Sandbox every renderer by default, on top of each window's own sandbox setting (F1-R13).
+app.enableSandbox();
+
 // Launch switches (foundation plan §8). Test builds read all of them; production builds only the
 // demo scenario, and the bundler drops readTestControls from them.
 const testControls = RSA_TEST_BUILD ? readTestControls(process.env, Date.now()) : null;

@@ -138,3 +138,16 @@ describe('redact', () => {
     expect(redact({ hostile })).toEqual({ hostile: '[Unreadable]' });
   });
 });
+
+describe('redactString on very long input', () => {
+  it('still removes a token near the start and reports the full length cut', () => {
+    const huge = `prefix ${JWT} ${'x'.repeat(5_000_000)}`;
+    const started = Date.now();
+    const out = redactString(huge);
+    expect(Date.now() - started).toBeLessThan(500);
+    expect(out).toContain(`prefix ${REDACTED}`);
+    expect(out).not.toContain('eyJ');
+    expect(out).toMatch(/… \[\d+ more characters\]$/);
+    expect(out.length).toBeLessThan(2100);
+  });
+});

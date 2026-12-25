@@ -40,9 +40,13 @@ export function isAppPage(url: string, source: AppPageSource): boolean {
   const base = pathToFileURL(source.rendererDir).href.replace(/\/?$/, '/');
   // Compare without query or hash; reject any path that climbs out of the renderer folder.
   const path = `${parsed.protocol}//${parsed.host}${parsed.pathname}`;
-  return (
-    path.toLowerCase().startsWith(base.toLowerCase()) && !decodeURIComponent(parsed.pathname).includes('..')
-  );
+  let decoded: string;
+  try {
+    decoded = decodeURIComponent(parsed.pathname);
+  } catch {
+    return false; // malformed escapes are never an app page
+  }
+  return path.toLowerCase().startsWith(base.toLowerCase()) && !decoded.includes('..');
 }
 
 /**
@@ -59,6 +63,9 @@ export function contentSecurityPolicy(mode: 'production' | 'development'): strin
     "font-src 'self'",
     dev ? "connect-src 'self' ws://localhost:* http://localhost:*" : "connect-src 'self'",
     "object-src 'none'",
+    // The app embeds no frames and starts no workers.
+    "frame-src 'none'",
+    "worker-src 'none'",
     "base-uri 'none'",
     "form-action 'none'",
   ].join('; ');

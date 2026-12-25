@@ -66,10 +66,15 @@ export function isSensitiveKey(key: string): boolean {
 
 export function redactString(text: string, options: RedactOptions = {}): string {
   const max = options.maxStringLength ?? DEFAULTS.maxStringLength;
-  let out = text;
+  // Shorten very long input before the patterns run, so a huge string cannot stall the main process.
+  // The margin keeps any token that reaches into the final `max` characters whole, so it is still caught.
+  const workLimit = max + 8192;
+  let out = text.length > workLimit ? text.slice(0, workLimit) : text;
   if (options.homeDir && options.homeDir.length > 1) out = out.split(options.homeDir).join('~');
   for (const rule of STRING_RULES) out = out.replace(rule.pattern, rule.replace);
-  if (out.length > max) out = `${out.slice(0, max)}… [${out.length - max} more characters]`;
+  if (text.length > workLimit || out.length > max) {
+    out = `${out.slice(0, max)}… [${text.length - Math.min(max, out.length)} more characters]`;
+  }
   return out;
 }
 

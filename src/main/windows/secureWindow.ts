@@ -57,6 +57,8 @@ export function createSecureWindow(kind: WindowKind, options: SecureWindowOption
       experimentalFeatures: false,
       webviewTag: false,
       navigateOnDragDrop: false,
+      // Off: on Windows the spellchecker downloads dictionaries from Google's servers.
+      spellcheck: false,
       devTools: !app.isPackaged,
       ...(preload ? { preload: join(__dirname, '../preload', preload) } : {}),
     },
@@ -105,14 +107,23 @@ function openIfAllowed(url: string): void {
   }
 }
 
+/** Any error while checking counts as "not allowed", so a navigation is never let through by mistake. */
+function isAllowedAppPage(url: string): boolean {
+  try {
+    return isAppPage(url, pageSource());
+  } catch {
+    return false;
+  }
+}
+
 function guardWebContents(contents: WebContents): void {
   contents.on('will-navigate', (event, url) => {
-    if (isAppPage(url, pageSource())) return;
+    if (isAllowedAppPage(url)) return;
     event.preventDefault();
     openIfAllowed(url);
   });
   contents.on('will-redirect', (event, url) => {
-    if (!isAppPage(url, pageSource())) event.preventDefault();
+    if (!isAllowedAppPage(url)) event.preventDefault();
   });
   contents.on('will-attach-webview', (event) => {
     event.preventDefault();

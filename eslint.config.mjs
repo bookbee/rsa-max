@@ -24,6 +24,12 @@ export default tseslint.config(
     },
   },
   {
+    // App code logs through the redacting logger only (foundation plan §6, M6).
+    files: ['src/**/*.ts', 'src/**/*.tsx'],
+    ignores: ['src/main/logging/logger.ts'],
+    rules: { 'no-console': 'error' },
+  },
+  {
     files: ['**/*.mjs'],
     ...tseslint.configs.disableTypeChecked,
     languageOptions: { globals: { process: 'readonly', console: 'readonly' } },

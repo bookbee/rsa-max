@@ -76,3 +76,17 @@ describe('contentSecurityPolicy', () => {
     expect(contentSecurityPolicy('development')).not.toContain('unsafe-eval');
   });
 });
+
+describe('isAppPage hardening', () => {
+  it('rejects malformed escapes instead of throwing', () => {
+    const rendererDir = join('/', 'app', 'out', 'renderer');
+    const bad = `${pathToFileURL(rendererDir).href}/main/%E0%A4%A.html`;
+    expect(() => isAppPage(bad, { devServerOrigin: null, rendererDir })).not.toThrow();
+    expect(isAppPage(bad, { devServerOrigin: null, rendererDir })).toBe(false);
+  });
+
+  it('production CSP allows no frames or workers', () => {
+    expect(contentSecurityPolicy('production')).toContain("frame-src 'none'");
+    expect(contentSecurityPolicy('production')).toContain("worker-src 'none'");
+  });
+});
