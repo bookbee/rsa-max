@@ -1,12 +1,12 @@
 # RSA-max: status
 
-Last updated: 2026-12-26. Gate reached: **1 (Spec), approved 2026-12-25. Gate 2 (Plan) approved 2026-12-25. Gate 3 (Tasks) approved 2026-12-25. Gate 4 (Build) in progress:** foundation F0-T01 to F0-T11 done on branch `feat/F0-foundation` (not pushed). Next: F0-T12 (CI), which needs a push you trigger, then F0-T13.
+Last updated: 2026-12-26. Gate reached: **1 (Spec), approved 2026-12-25. Gate 2 (Plan) approved 2026-12-25. Gate 3 (Tasks) approved 2026-12-25. Gate 4 (Build) in progress:** foundation F0-T01 to F0-T11 and F0-T13 done; F0-T12 (CI) runs but is not green yet (Windows end-to-end tests, macOS runner capacity). Pre-migration review done 2026-12-26 (see below). Next: get CI green, then F1.
 
 ## Plans, tasks and spikes
 
 | Item | Status | Link |
 |---|---|---|
-| Plan foundation (toolchain, IPC, security, storage, tests) | Approved | [PLAN-FOUNDATION.md](PLAN-FOUNDATION.md) |
+| Plan foundation (toolchain, IPC, security, storage, tests) | Approved | [F0 plan](../specs/F0-foundation/plan.md) |
 | F1 plan | Approved | [plan.md](../specs/F1-app-shell/plan.md) |
 | F2 plan | Approved | [plan.md](../specs/F2-google-sso/plan.md) |
 | F3 plan | Approved | [plan.md](../specs/F3-welcome-dashboard/plan.md) |
@@ -14,7 +14,7 @@ Last updated: 2026-12-26. Gate reached: **1 (Spec), approved 2026-12-25. Gate 2 
 | F5 plan | Approved | [plan.md](../specs/F5-packaging/plan.md) |
 | M4 memory spike | Done (macOS only) | [report](spikes/M4-memory.md) |
 | Widget-window spike | Done (macOS only; team checklist and two-display re-run open) | [report](spikes/widget-windows.md) |
-| Foundation tasks (F0-T01 to T13) | Approved; build in progress (T01 to T11 done) | [TASKS-FOUNDATION.md](TASKS-FOUNDATION.md) |
+| Foundation tasks (F0-T01 to T13) | Approved; build in progress (T01 to T11 and T13 done; T12 in progress) | [F0 tasks](../specs/F0-foundation/tasks.md) |
 | F1 tasks (11) | Approved | [tasks.md](../specs/F1-app-shell/tasks.md) |
 | F2 tasks (12) | Approved | [tasks.md](../specs/F2-google-sso/tasks.md) |
 | F3 tasks (10) | Approved | [tasks.md](../specs/F3-welcome-dashboard/tasks.md) |
@@ -40,10 +40,11 @@ Foundation tasks build shared groundwork; none completes a requirement by itself
 | F0-T09 Redacting logger | `b5867fd` | Done | `test/main/logging/*`, `e2e/logging.spec.ts` (token, JWT and email redacted in the real log), `e2e/bundles.spec.ts` |
 | F0-T10 Test controls | `1765168` | Done | `test/main/app/testControls.test.ts`, `e2e/test-controls.spec.ts` (a run with `RSA_USER_DATA` leaves the normal folders untouched); production bundle keeps only `RSA_MOCK_SCENARIO` |
 | F0-T11 Window-truth helpers | `09a32e8` | Done (macOS) | `test/tools/winlist.test.ts`, `e2e/window-truth.spec.ts`; Windows script `tools/winlist/winlist.ps1` not yet run |
-| F0-T12 CI workflow | | Not started | Needs a push, which you trigger |
-| F0-T13 Developer documentation | | Not started | |
+| F0-T12 CI workflow | `8ba85a7`, `84064ac` | In progress | Run 51836392693 on Windows: install, lint, format check, type check and all unit tests pass; end-to-end tests fail (cause not visible without logs; fixes and failure annotations pushed in the next run). macOS job not started: GitHub runner capacity. Secret scan passes |
+| F0-T13 Developer documentation | `4dd81d8` | Done | README and CLAUDE.md; a fresh clone following the README passes setup, lint, format, type check, link check, unit and e2e tests (macOS) |
+| Pre-migration review | (several) | Done | Security hardening (navigation guard, CSP, sandbox default, redaction limits, no-console), repository tidy-up (F0 docs moved to `specs/F0-foundation/`, brief folded in, `.gitignore`, spike raw data), link checker, audit and Dependabot |
 
-Totals at F0-T11: 181 unit tests and 15 e2e tests pass; lint, type check and format check pass. Plan changes made during the build are recorded in [PLAN-FOUNDATION.md](PLAN-FOUNDATION.md) §3–§6 and §9.
+Totals after the review: 188 unit tests and 15 e2e tests pass on macOS; lint, type check and format check pass. Plan changes made during the build are recorded in [F0 plan](../specs/F0-foundation/plan.md) §3–§6 and §9.
 
 ## Requirements
 
@@ -141,5 +142,5 @@ No builds yet.
 
 ## Platforms tested
 
-- **macOS** (Apple Silicon, this Mac): foundation tasks F0-T01 to F0-T11, unit and e2e tests, 2026-12-25/26.
-- **Windows:** not tested. No Windows machine or CI runner yet.
+- **macOS** (Apple Silicon, this Mac): foundation tasks F0-T01 to F0-T13, unit and e2e tests, 2026-12-25/26.
+- **Windows** (GitHub Actions `windows-latest`, run 51836392693, 2026-12-26): install, lint, format check, type check and all unit tests pass. End-to-end tests fail; being fixed. No manual Windows testing yet.
