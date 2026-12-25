@@ -1,6 +1,6 @@
 # RSA-max: architecture
 
-Status: **Approved with gate 1**, 2026-12-25. This describes the shape of the system and its boundaries. The detailed design for each feature belongs in that feature's `plan.md` (gate 2).
+Status: **Approved with gate 1**, 2026-12-25. Updated 2026-12-25 at gate 2: `WidgetApi` follows the [F4 plan](../specs/F4-pin-to-desktop/plan.md); channel lists and toolchain are in each plan and [PLAN-FOUNDATION.md](PLAN-FOUNDATION.md). This describes the shape of the system and its boundaries. The detailed design for each feature belongs in that feature's `plan.md` (gate 2).
 
 Decisions referenced: [ADR-0001](adr/0001-electron-react-typescript-strict.md) to [ADR-0008](adr/0008-versioned-widget-definition.md).
 
@@ -282,9 +282,10 @@ export interface WidgetApi {
   get(): Promise<{ definition: WidgetDefinition; alwaysOnTop: boolean }>;
   refresh(): Promise<void>;
   onData(cb: (s: Section<Kpi>) => void): Unsubscribe;
-  setAlwaysOnTop(on: boolean): Promise<void>;
-  close(): Promise<void>;
+  /** Native menu built by the main process: Keep on top, Refresh, Open RSA-max, Close (F4 plan). */
+  openMenu(): Promise<void>;
   openMainWindow(): Promise<void>;
+  onHighlight(cb: () => void): Unsubscribe;
 }
 ```
 

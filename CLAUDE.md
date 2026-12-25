@@ -10,12 +10,14 @@ RSA-max is the Electron desktop member of the RSA app family. It shows business 
 - Architecture, trust boundaries, draft interfaces: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - Decisions: [docs/adr/](docs/adr/)
 - Feature specs: [specs/](specs/) (F1 to F5)
+- Plans: [docs/PLAN-FOUNDATION.md](docs/PLAN-FOUNDATION.md) and `specs/<id>/plan.md`
+- Spike reports: [docs/spikes/](docs/spikes/)
 - Progress and test evidence: [docs/STATUS.md](docs/STATUS.md)
 - Original brief: [docs/KICKOFF.md](docs/KICKOFF.md)
 
 ## Current state
 
-Gate 1 (specs) approved 2026-12-25. There is no application code, no `package.json` and no installed dependencies yet, so there are no build, lint or test commands. Add them here when the project is scaffolded.
+Gate 1 (specs) approved 2026-12-25; gate 2 (plans) drafted. There is no application code and no root `package.json` yet. The planned toolchain and commands are in [docs/PLAN-FOUNDATION.md](docs/PLAN-FOUNDATION.md) (§1, §9): copy the commands here once the project is scaffolded and they actually work. `spikes/` holds throwaway prototypes with their own `package.json` and README; they are not application code.
 
 ## Workflow: spec-driven development
 
