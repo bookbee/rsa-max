@@ -1,8 +1,8 @@
 # RSA-max: status
 
-Last updated: 2026-12-25. Gate reached: **1 (Spec), approved 2026-12-25. Gate 2 (Plan) approved 2026-12-25.** Next: gate 3 (Tasks).
+Last updated: 2026-12-25. Gate reached: **1 (Spec), approved 2026-12-25. Gate 2 (Plan) approved 2026-12-25. Gate 3 (Tasks) drafted 2026-12-25, awaiting review.**
 
-## Plans and spikes
+## Plans, tasks and spikes
 
 | Item | Status | Link |
 |---|---|---|
@@ -14,6 +14,12 @@ Last updated: 2026-12-25. Gate reached: **1 (Spec), approved 2026-12-25. Gate 2 
 | F5 plan | Approved | [plan.md](../specs/F5-packaging/plan.md) |
 | M4 memory spike | Done (macOS only) | [report](spikes/M4-memory.md) |
 | Widget-window spike | Done (macOS only; team checklist and two-display re-run open) | [report](spikes/widget-windows.md) |
+| Foundation tasks (F0-T01 to T13) | Draft | [TASKS-FOUNDATION.md](TASKS-FOUNDATION.md) |
+| F1 tasks (11) | Draft | [tasks.md](../specs/F1-app-shell/tasks.md) |
+| F2 tasks (12) | Draft | [tasks.md](../specs/F2-google-sso/tasks.md) |
+| F3 tasks (10) | Draft | [tasks.md](../specs/F3-welcome-dashboard/tasks.md) |
+| F4 tasks (15, incl. F4-T00) | Draft | [tasks.md](../specs/F4-pin-to-desktop/tasks.md) |
+| F5 tasks (10) | Draft | [tasks.md](../specs/F5-packaging/tasks.md) |
 
 Legend. Spec: Draft, Approved, Changed (re-review needed). Build: Not started, In progress, Done. Test evidence: a link to an automated test or to a dated manual-check record, with the platform (macOS or Windows). Leave it as "None" until a check has actually been run.
 
