@@ -1,0 +1,233 @@
+[
+  {
+    "id": "S0",
+    "name": "Main window only (baseline)",
+    "widgets": 0,
+    "bundle": "react",
+    "closeMain": false,
+    "processes": 4,
+    "workingSetMb": {
+      "median": 404.171875,
+      "min": 398.65625,
+      "max": 412.71875
+    },
+    "footprintMb": {
+      "median": 137.7544403076172,
+      "min": 103.14511108398438,
+      "max": 153.47325897216797
+    },
+    "psRssMb": 404.671875,
+    "byTypeMb": {
+      "Browser": {
+        "count": 1,
+        "medianMb": 160.109375
+      },
+      "GPU": {
+        "count": 1,
+        "medianMb": 82.5625
+      },
+      "Utility": {
+        "count": 1,
+        "medianMb": 47.03125
+      },
+      "Tab": {
+        "count": 1,
+        "medianMb": 111.78125
+      }
+    },
+    "environment": {
+      "platform": "darwin",
+      "arch": "arm64",
+      "osRelease": "25.6.0",
+      "cpu": "Apple M1 Pro",
+      "totalMemGb": 16,
+      "electron": "45.8.2",
+      "chrome": "156.0.8078.159"
+    }
+  },
+  {
+    "id": "S1",
+    "name": "Main window + 5 React widgets (the M4 case)",
+    "widgets": 5,
+    "bundle": "react",
+    "closeMain": false,
+    "processes": 9,
+    "workingSetMb": {
+      "median": 845.625,
+      "min": 842.984375,
+      "max": 878.046875
+    },
+    "footprintMb": {
+      "median": 257.16668701171875,
+      "min": 256.9789810180664,
+      "max": 259.6664581298828
+    },
+    "psRssMb": 846.171875,
+    "byTypeMb": {
+      "Browser": {
+        "count": 1,
+        "medianMb": 152.265625
+      },
+      "GPU": {
+        "count": 1,
+        "medianMb": 78.515625
+      },
+      "Utility": {
+        "count": 1,
+        "medianMb": 42.5
+      },
+      "Tab": {
+        "count": 6,
+        "medianMb": 578.09375
+      }
+    },
+    "environment": {
+      "platform": "darwin",
+      "arch": "arm64",
+      "osRelease": "25.6.0",
+      "cpu": "Apple M1 Pro",
+      "totalMemGb": 16,
+      "electron": "45.8.2",
+      "chrome": "156.0.8078.159"
+    },
+    "measuredAt": "2026-12-25T12:25:04.884Z"
+  },
+  {
+    "id": "S2",
+    "name": "Main window + 8 React widgets (F4-R13 limit)",
+    "widgets": 8,
+    "bundle": "react",
+    "closeMain": false,
+    "processes": 12,
+    "workingSetMb": {
+      "median": 1138.03125,
+      "min": 1129.046875,
+      "max": 1141.6875
+    },
+    "footprintMb": {
+      "median": 319.7326431274414,
+      "min": 319.13873291015625,
+      "max": 319.84192657470703
+    },
+    "psRssMb": 1138.859375,
+    "byTypeMb": {
+      "Browser": {
+        "count": 1,
+        "medianMb": 155.78125
+      },
+      "GPU": {
+        "count": 1,
+        "medianMb": 79.90625
+      },
+      "Utility": {
+        "count": 1,
+        "medianMb": 42.21875
+      },
+      "Tab": {
+        "count": 9,
+        "medianMb": 860.109375
+      }
+    },
+    "environment": {
+      "platform": "darwin",
+      "arch": "arm64",
+      "osRelease": "25.6.0",
+      "cpu": "Apple M1 Pro",
+      "totalMemGb": 16,
+      "electron": "45.8.2",
+      "chrome": "156.0.8078.159"
+    }
+  },
+  {
+    "id": "S3",
+    "name": "Main window closed + 5 React widgets",
+    "widgets": 5,
+    "bundle": "react",
+    "closeMain": true,
+    "processes": 8,
+    "workingSetMb": {
+      "median": 739.328125,
+      "min": 734.890625,
+      "max": 748.515625
+    },
+    "footprintMb": {
+      "median": 192.85283660888672,
+      "min": 192.22783660888672,
+      "max": 193.0403594970703
+    },
+    "psRssMb": 740.09375,
+    "byTypeMb": {
+      "Browser": {
+        "count": 1,
+        "medianMb": 150.578125
+      },
+      "GPU": {
+        "count": 1,
+        "medianMb": 75.9375
+      },
+      "Utility": {
+        "count": 1,
+        "medianMb": 42.234375
+      },
+      "Tab": {
+        "count": 5,
+        "medianMb": 470.578125
+      }
+    },
+    "environment": {
+      "platform": "darwin",
+      "arch": "arm64",
+      "osRelease": "25.6.0",
+      "cpu": "Apple M1 Pro",
+      "totalMemGb": 16,
+      "electron": "45.8.2",
+      "chrome": "156.0.8078.159"
+    }
+  },
+  {
+    "id": "S4",
+    "name": "Main window + 5 plain-JS widgets (lighter bundle)",
+    "widgets": 5,
+    "bundle": "plain",
+    "closeMain": false,
+    "processes": 9,
+    "workingSetMb": {
+      "median": 829.296875,
+      "min": 825.078125,
+      "max": 830.34375
+    },
+    "footprintMb": {
+      "median": 248.91632080078125,
+      "min": 248.15078735351562,
+      "max": 249.08821868896484
+    },
+    "psRssMb": 830.078125,
+    "byTypeMb": {
+      "Browser": {
+        "count": 1,
+        "medianMb": 152.203125
+      },
+      "GPU": {
+        "count": 1,
+        "medianMb": 78.71875
+      },
+      "Utility": {
+        "count": 1,
+        "medianMb": 42.203125
+      },
+      "Tab": {
+        "count": 6,
+        "medianMb": 555.796875
+      }
+    },
+    "environment": {
+      "platform": "darwin",
+      "arch": "arm64",
+      "osRelease": "25.6.0",
+      "cpu": "Apple M1 Pro",
+      "totalMemGb": 16,
+      "electron": "45.8.2",
+      "chrome": "156.0.8078.159"
+    }
+  }
+]

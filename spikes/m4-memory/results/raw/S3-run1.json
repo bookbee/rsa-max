@@ -1,0 +1,135 @@
+{
+  "config": {
+    "widgets": 5,
+    "bundle": "react",
+    "closeMain": true,
+    "settleMs": 60000,
+    "out": "results/raw/S3-run1.json"
+  },
+  "environment": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "osRelease": "25.6.0",
+    "cpu": "Apple M1 Pro",
+    "totalMemGb": 16,
+    "electron": "45.8.2",
+    "chrome": "156.0.8078.159"
+  },
+  "windows": 5,
+  "processes": 8,
+  "totals": {
+    "workingSetMb": 734.890625,
+    "peakWorkingSetMb": 830.796875,
+    "privateMb": null,
+    "psRssMb": 735.9375,
+    "footprintMb": 193.0403594970703
+  },
+  "byType": {
+    "Browser": {
+      "count": 1,
+      "workingSetKb": 150272
+    },
+    "GPU": {
+      "count": 1,
+      "workingSetKb": 77536
+    },
+    "Utility": {
+      "count": 1,
+      "workingSetKb": 43072
+    },
+    "Tab": {
+      "count": 5,
+      "workingSetKb": 481648
+    }
+  },
+  "perProcess": [
+    {
+      "pid": 15250,
+      "type": "Browser",
+      "workingSetKb": 150272
+    },
+    {
+      "pid": 15251,
+      "type": "GPU",
+      "serviceName": "GPU",
+      "workingSetKb": 77536
+    },
+    {
+      "pid": 15253,
+      "type": "Utility",
+      "serviceName": "network.mojom.NetworkService",
+      "workingSetKb": 43072
+    },
+    {
+      "pid": 15255,
+      "type": "Tab",
+      "workingSetKb": 96224
+    },
+    {
+      "pid": 15256,
+      "type": "Tab",
+      "workingSetKb": 96032
+    },
+    {
+      "pid": 15257,
+      "type": "Tab",
+      "workingSetKb": 96352
+    },
+    {
+      "pid": 15258,
+      "type": "Tab",
+      "workingSetKb": 96304
+    },
+    {
+      "pid": 15259,
+      "type": "Tab",
+      "workingSetKb": 96736
+    }
+  ],
+  "footprint": {
+    "totalMb": 193.0403594970703,
+    "perProcess": [
+      {
+        "pid": 15250,
+        "name": "Electron",
+        "mb": 47.001625061035156
+      },
+      {
+        "pid": 15251,
+        "name": "Electron Helper",
+        "mb": 37.70404052734375
+      },
+      {
+        "pid": 15256,
+        "name": "Electron Helper (Renderer)",
+        "mb": 20.907371520996094
+      },
+      {
+        "pid": 15257,
+        "name": "Electron Helper (Renderer)",
+        "mb": 20.79804229736328
+      },
+      {
+        "pid": 15255,
+        "name": "Electron Helper (Renderer)",
+        "mb": 20.782371520996094
+      },
+      {
+        "pid": 15258,
+        "name": "Electron Helper (Renderer)",
+        "mb": 20.766815185546875
+      },
+      {
+        "pid": 15259,
+        "name": "Electron Helper (Renderer)",
+        "mb": 20.751190185546875
+      },
+      {
+        "pid": 15253,
+        "name": "Electron Helper",
+        "mb": 6.7507781982421875
+      }
+    ]
+  },
+  "measuredAt": "2026-12-25T12:15:41.645Z"
+}

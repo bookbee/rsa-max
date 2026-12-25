@@ -90,7 +90,7 @@ Legend. Spec: Draft, Approved, Changed (re-review needed). Build: Not started, I
 | M1 First-time user pins a widget | At least 4 of 5 participants under 60 s | Not measured | None | RSA team |
 | M2 Widgets restored after restart | 100% with unchanged displays | Not measured | None | RSA team |
 | M3 Cold start to dashboard, signed in | Under 5 s on reference hardware (PRODUCT.md §5.1) | Not measured | None | RSA team |
-| M4 Memory with 5 widgets | Under 600 MB, at risk; memory test due before F4 planning | Not measured | None | RSA team |
+| M4 Memory with 5 widgets | Under 600 MB total private memory | Spike only: 257 MB on macOS (M1 Pro 16 GB, unpackaged, indicative). Windows and the 8 GB Air are not measured | [M4 spike report](spikes/M4-memory.md) | RSA team |
 | M5 Acceptance criteria covered | 100% | 0 of 71 acceptance criteria covered | This file | RSA team |
 | M6 Tokens or secrets found | Zero | Not measured | None | RSA team |
 

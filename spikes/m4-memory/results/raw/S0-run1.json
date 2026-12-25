@@ -1,0 +1,95 @@
+{
+  "config": {
+    "widgets": 0,
+    "bundle": "react",
+    "closeMain": false,
+    "settleMs": 60000,
+    "out": "results/raw/S0-run1.json"
+  },
+  "environment": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "osRelease": "25.6.0",
+    "cpu": "Apple M1 Pro",
+    "totalMemGb": 16,
+    "electron": "45.8.2",
+    "chrome": "156.0.8078.159"
+  },
+  "windows": 1,
+  "processes": 4,
+  "totals": {
+    "workingSetMb": 404.171875,
+    "peakWorkingSetMb": 408.28125,
+    "privateMb": null,
+    "psRssMb": 404.671875,
+    "footprintMb": 153.47325897216797
+  },
+  "byType": {
+    "Browser": {
+      "count": 1,
+      "workingSetKb": 163952
+    },
+    "GPU": {
+      "count": 1,
+      "workingSetKb": 87344
+    },
+    "Utility": {
+      "count": 1,
+      "workingSetKb": 48112
+    },
+    "Tab": {
+      "count": 1,
+      "workingSetKb": 114464
+    }
+  },
+  "perProcess": [
+    {
+      "pid": 8118,
+      "type": "Browser",
+      "workingSetKb": 163952
+    },
+    {
+      "pid": 8119,
+      "type": "GPU",
+      "serviceName": "GPU",
+      "workingSetKb": 87344
+    },
+    {
+      "pid": 8120,
+      "type": "Utility",
+      "serviceName": "network.mojom.NetworkService",
+      "workingSetKb": 48112
+    },
+    {
+      "pid": 8121,
+      "type": "Tab",
+      "workingSetKb": 114464
+    }
+  ],
+  "footprint": {
+    "totalMb": 153.47325897216797,
+    "perProcess": [
+      {
+        "pid": 8119,
+        "name": "Electron Helper",
+        "mb": 86.50093841552734
+      },
+      {
+        "pid": 8118,
+        "name": "Electron",
+        "mb": 39.36095428466797
+      },
+      {
+        "pid": 8121,
+        "name": "Electron Helper (Renderer)",
+        "mb": 22.06366729736328
+      },
+      {
+        "pid": 8120,
+        "name": "Electron Helper",
+        "mb": 6.453948974609375
+      }
+    ]
+  },
+  "measuredAt": "2026-12-25T12:05:54.610Z"
+}
