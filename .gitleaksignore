@@ -1,0 +1,9 @@
+# Known false positives for gitleaks. Each line is one finding: commit:file:rule:line.
+# Both are fake JWTs written to test log redaction (F0-T09): the header is {"alg":"RS256"}, the
+# payload holds test values only, and the signature is plain text. Do not add real findings here.
+
+b5867fdedae871a873180d838175ff27e905f90f:e2e/logging.spec.ts:jwt:7
+b5867fdedae871a873180d838175ff27e905f90f:test/main/logging/redact.test.ts:jwt:5
+# The same two, as reported when scanning files rather than history (gitleaks --no-git).
+e2e/logging.spec.ts:jwt:7
+test/main/logging/redact.test.ts:jwt:5
