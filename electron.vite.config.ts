@@ -7,12 +7,12 @@ const shared = resolve(__dirname, 'src/shared');
 export default defineConfig({
   main: {
     resolve: { alias: { '@shared': shared } },
-    build: { rollupOptions: { input: { index: resolve(__dirname, 'src/main/index.ts') } } },
+    build: { rolldownOptions: { input: { index: resolve(__dirname, 'src/main/index.ts') } } },
   },
   preload: {
     resolve: { alias: { '@shared': shared } },
     build: {
-      rollupOptions: {
+      rolldownOptions: {
         // Sandboxed preloads must be CommonJS, one bundle per window type.
         input: {
           main: resolve(__dirname, 'src/preload/main.ts'),
@@ -28,7 +28,7 @@ export default defineConfig({
     plugins: [react()],
     build: {
       minify: true,
-      rollupOptions: {
+      rolldownOptions: {
         input: {
           main: resolve(__dirname, 'src/renderer/main/index.html'),
           widget: resolve(__dirname, 'src/renderer/widget/index.html'),

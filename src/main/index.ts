@@ -23,17 +23,22 @@ async function createMainWindow(): Promise<BrowserWindow> {
       preload: join(__dirname, '../preload/main.js'),
     },
   });
-  win.once('ready-to-show', () => win.show());
+  win.once('ready-to-show', () => {
+    win.show();
+  });
   const target = rendererUrl('main');
   if ('url' in target) await win.loadURL(target.url);
   else await win.loadFile(target.file);
   return win;
 }
 
-app.whenReady().then(createMainWindow).catch((error: unknown) => {
-  console.error('Startup failed', error);
-  app.exit(1);
-});
+app
+  .whenReady()
+  .then(createMainWindow)
+  .catch((error: unknown) => {
+    console.error('Startup failed', error);
+    app.exit(1);
+  });
 
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') app.quit();
