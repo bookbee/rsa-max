@@ -1,6 +1,6 @@
 # RSA-max: status
 
-Last updated: 2026-12-25. Gate reached: **1 (Spec), approved 2026-12-25. Gate 2 (Plan) approved 2026-12-25. Gate 3 (Tasks) approved 2026-12-25.** Next: gate 4 (Build), starting with F0-T01.
+Last updated: 2026-12-26. Gate reached: **1 (Spec), approved 2026-12-25. Gate 2 (Plan) approved 2026-12-25. Gate 3 (Tasks) approved 2026-12-25. Gate 4 (Build) in progress:** foundation F0-T01 to F0-T09 done on branch `feat/F0-foundation` (not pushed). Next: F0-T10 (test controls).
 
 ## Plans, tasks and spikes
 
@@ -14,7 +14,7 @@ Last updated: 2026-12-25. Gate reached: **1 (Spec), approved 2026-12-25. Gate 2 
 | F5 plan | Approved | [plan.md](../specs/F5-packaging/plan.md) |
 | M4 memory spike | Done (macOS only) | [report](spikes/M4-memory.md) |
 | Widget-window spike | Done (macOS only; team checklist and two-display re-run open) | [report](spikes/widget-windows.md) |
-| Foundation tasks (F0-T01 to T13) | Approved | [TASKS-FOUNDATION.md](TASKS-FOUNDATION.md) |
+| Foundation tasks (F0-T01 to T13) | Approved; build in progress (T01 to T09 done) | [TASKS-FOUNDATION.md](TASKS-FOUNDATION.md) |
 | F1 tasks (11) | Approved | [tasks.md](../specs/F1-app-shell/tasks.md) |
 | F2 tasks (12) | Approved | [tasks.md](../specs/F2-google-sso/tasks.md) |
 | F3 tasks (10) | Approved | [tasks.md](../specs/F3-welcome-dashboard/tasks.md) |
@@ -22,6 +22,25 @@ Last updated: 2026-12-25. Gate reached: **1 (Spec), approved 2026-12-25. Gate 2 
 | F5 tasks (10) | Approved | [tasks.md](../specs/F5-packaging/tasks.md) |
 
 Legend. Spec: Draft, Approved, Changed (re-review needed). Build: Not started, In progress, Done. Test evidence: a link to an automated test or to a dated manual-check record, with the platform (macOS or Windows). Leave it as "None" until a check has actually been run.
+
+## Build progress
+
+Foundation tasks build shared groundwork; none completes a requirement by itself, so the requirement rows below stay "Not started" until a feature task finishes them. Every check here was run on macOS (Apple Silicon, Node 22.24.0) only.
+
+| Task | Commit | Status | Evidence (macOS) |
+|---|---|---|---|
+| F0-T01 Node 22 and repository basics | `3589e5c` | Done | Node 22.24.0 meets `>=22.12`; `.env` ignored, `.env.example` tracked |
+| F0-T02 Scaffold (electron-vite, React, strict TypeScript) | `77b321d` | Done | `npm run build` and `npm run typecheck` pass; a planted type error fails; dev and preview open the window |
+| F0-T03 Linting and formatting | `e6b8e64` | Done | `npm run lint` passes; a planted floating promise fails |
+| F0-T04 Test setup | `415e5ce` | Done | Unit and e2e suites pass; planted failures fail both |
+| F0-T05 Build constants and configuration | `d8a528b` | Done | Production build stops naming missing variables; values appear only in the main bundle (`test/scripts/check-env.test.ts`) |
+| F0-T06 Secure window factory | `34c6439` | Done | `e2e/security.spec.ts` (main window part of F1-AC11); breaking the navigation guard, CSP or sandbox each fails a test. DevTools-off in a packaged build untested (F5-T02) |
+| F0-T07 IPC contract and router | `a7059b9` | Done | `test/main/ipc/router.test.ts`, `test/shared/ipc-contract.test.ts`, `e2e/ipc.spec.ts`; removing the window-type, size or response check each fails a test |
+| F0-T08 Storage utilities | `82c4ab8` | Done | `test/main/storage/*`, including a simulated crash and overlapping writes; Windows rename retry untested |
+| F0-T09 Redacting logger | `b5867fd` | Done | `test/main/logging/*`, `e2e/logging.spec.ts` (token, JWT and email redacted in the real log), `e2e/bundles.spec.ts` |
+| F0-T10 to F0-T13 | | Not started | F0-T12 (CI) needs a push, which you trigger |
+
+Totals at F0-T09: 137 unit tests and 11 e2e tests pass; lint, type check and format check pass. Plan changes made during the build are recorded in [PLAN-FOUNDATION.md](PLAN-FOUNDATION.md) §3–§6 and §9.
 
 ## Requirements
 
@@ -119,4 +138,5 @@ No builds yet.
 
 ## Platforms tested
 
-None yet. No code exists.
+- **macOS** (Apple Silicon, this Mac): foundation tasks F0-T01 to F0-T09, unit and e2e tests, 2026-12-25/26.
+- **Windows:** not tested. No Windows machine or CI runner yet.
