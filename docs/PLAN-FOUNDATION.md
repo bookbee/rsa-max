@@ -82,9 +82,12 @@ The preloads and the main process both import this contract, so a channel cannot
 - Before a handler runs, the router checks, in order:
   1. that the channel is known;
   2. that the sender's window type is allowed to call it;
-  3. that the request matches its schema;
-  4. that the payload is under 64 KB.
+  3. that the payload is at most 64 KB (and is a single, JSON-representable argument);
+  4. that the request matches its schema.
   Any failure returns `{ ok: false, code: 'invalidRequest' }` and is logged without the payload.
+- *Changed in F0-T07:* the size check runs before the schema check, so oversized input is rejected without being parsed; the outcome is the same.
+- *Added in F0-T07:* responses are checked against their schema too, so a handler can't leak a field (such as a token) by accident: a mismatch returns `internal` and is logged. Requests from subframes are rejected; only a window's top-level page may call the backend.
+- The preloads import the contract for types only, so zod is not bundled into them.
 - Each handler receives a context with the sender's window type and, for widget windows, its widget ID. The ID comes from a map keyed by the sender's `webContents.id`, which the main process fills in when it creates the window. A widget can never name another widget (F4-R16).
 - Errors crossing IPC carry `{ code, message }` only, never stack traces.
 

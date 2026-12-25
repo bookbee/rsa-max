@@ -1,8 +1,10 @@
-// Types of what the preloads expose on window.rsa. Grows with the IPC contract (F0-T07).
+// window.rsa as the renderers see it. Main window pages get MainApi; widget pages get WidgetApi.
+import type { MainApi } from '@shared/api';
+
 export {};
 
 declare global {
   interface Window {
-    readonly rsa: { readonly scaffold: true };
+    readonly rsa: MainApi;
   }
 }

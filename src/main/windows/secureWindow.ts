@@ -4,9 +4,10 @@ import { app, BrowserWindow, session, shell } from 'electron';
 import type { BrowserWindowConstructorOptions, WebContents } from 'electron';
 import { isAllowedExternalUrl, isAppPage } from './security';
 import type { AppPageSource } from './security';
+import type { WindowKind } from '@shared/windowKinds';
 import { linkPolicy } from './linkPolicy';
 
-export type WindowKind = 'main' | 'widget' | 'splash';
+export type { WindowKind };
 
 const PRELOADS: Record<WindowKind, string | null> = {
   main: 'main.js',

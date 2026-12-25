@@ -1,4 +1,7 @@
-// Preload for widget windows. F4-T03 replaces this with the scoped widget API.
+// Preload for widget windows. The scoped widget API arrives in F4-T03.
 import { contextBridge } from 'electron';
+import type { WidgetApi } from '@shared/api';
 
-contextBridge.exposeInMainWorld('rsa', Object.freeze({ scaffold: true }));
+const api: WidgetApi = {};
+
+contextBridge.exposeInMainWorld('rsa', Object.freeze(api));
