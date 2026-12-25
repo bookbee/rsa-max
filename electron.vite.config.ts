@@ -35,6 +35,10 @@ export default defineConfig(({ command, mode }) => {
       define: flags,
       resolve: { alias: { '@shared': shared } },
       build: {
+        // Sandboxed preloads can load only 'electron': each must be one self-contained file,
+        // with no shared chunks and all dependencies bundled in (checked by e2e/bundles.spec.ts).
+        isolatedEntries: true,
+        externalizeDeps: false,
         rolldownOptions: {
           // Sandboxed preloads must be CommonJS, one bundle per window type.
           input: {

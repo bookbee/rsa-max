@@ -140,6 +140,14 @@ Packaged builds also set Electron fuses (see the F5 plan):
 - **Redaction** runs before anything is written, and removes:
   - values of keys matching `token`, `secret`, `code`, `verifier`, `authorization`, `password` or `cookie`;
   - any string shaped like a JWT (`xxx.yyy.zzz` in base64url) or a Google OAuth token prefix.
+- *Details from F0-T09* (`src/main/logging/`):
+  - key names are split into words (`accessToken` → access, token), so `code` catches `authCode` but not `reason` or `errorName`; any key containing a sensitive word is removed, erring on the safe side; `credential(s)`, `apikey` and `passphrase` were added to the list;
+  - also removed: `Bearer`/`Basic` header values, secrets in URL query strings (`code`, `state`, `nonce`, token names), Google refresh tokens (`1//`) and authorization codes (`4/`);
+  - for privacy: the home folder is shown as `~`, and email addresses are masked to `a***@domain` (the domain is kept, which helps diagnose domain rejections);
+  - long strings are cut at 2,000 characters; arrays, depth and key counts are capped; circular values never break logging;
+  - the window log channel `log:write` takes `info`, `warn` or `error` with a message of up to 1,000 characters and up to 20 flat fields; each window may send at most 100 lines a minute;
+  - a log write that fails never throws, and is reported once on the console.
+- Sandboxed preloads must each be one self-contained file: the preload build uses electron-vite's `isolatedEntries`, and `e2e/bundles.spec.ts` fails if a preload loads anything except `electron`.
 - **Test (M6):** the test provider issues tokens containing a marker string. After a full sign-in, restart, refresh and sign-out cycle, a test searches the logs, every window's DOM and storage, and the recorded IPC traffic for the marker.
 
 ## 7. Configuration and secrets

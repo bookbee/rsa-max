@@ -6,6 +6,8 @@ import { isAllowedExternalUrl, isAppPage } from './security';
 import type { AppPageSource } from './security';
 import type { WindowKind } from '@shared/windowKinds';
 import { linkPolicy } from './linkPolicy';
+import { silentLogger } from '../logging/logger';
+import type { Logger } from '../logging/logger';
 
 export type { WindowKind };
 
@@ -66,6 +68,12 @@ export function createSecureWindow(kind: WindowKind, options: SecureWindowOption
 }
 
 let guardsInstalled = false;
+let log: Logger = silentLogger;
+
+/** Called once at startup so window guards can log. */
+export function setWindowLogger(logger: Logger): void {
+  log = logger;
+}
 
 /** App-wide guards, applied to every web contents, including any not made by the factory. */
 export function installAppGuards(): void {
@@ -87,11 +95,13 @@ export function installAppGuards(): void {
 function openIfAllowed(url: string): void {
   if (isAllowedExternalUrl(url, linkPolicy)) {
     shell.openExternal(url).catch((error: unknown) => {
-      console.error('Could not open external link', error instanceof Error ? error.message : 'unknown');
+      log.error('Could not open external link', {
+        errorName: error instanceof Error ? error.name : typeof error,
+      });
     });
   } else {
     // Do not log the URL itself: it could carry personal data.
-    console.warn('Blocked a link that is not on the allow-list');
+    log.warn('Blocked a link that is not on the allow-list');
   }
 }
 

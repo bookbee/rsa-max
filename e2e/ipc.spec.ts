@@ -16,9 +16,11 @@ test('the main window reaches the backend only through the typed API', async () 
     const shape = await page.evaluate(() => ({
       top: Object.keys(window.rsa),
       app: Object.keys(window.rsa.app),
-      frozen: Object.isFrozen(window.rsa) && Object.isFrozen(window.rsa.app),
+      log: Object.keys(window.rsa.log),
+      frozen:
+        Object.isFrozen(window.rsa) && Object.isFrozen(window.rsa.app) && Object.isFrozen(window.rsa.log),
     }));
-    expect(shape).toEqual({ top: ['app'], app: ['info'], frozen: true });
+    expect(shape).toEqual({ top: ['app', 'log'], app: ['info'], log: ['write'], frozen: true });
 
     // Extra arguments from the page are rejected by the router.
     const extra = await page.evaluate(() =>

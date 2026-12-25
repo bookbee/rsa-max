@@ -5,6 +5,7 @@ import { invoker } from './ipcClient';
 
 const api: MainApi = {
   app: Object.freeze({ info: invoker('app:info') }),
+  log: Object.freeze({ write: invoker('log:write') }),
 };
 
 contextBridge.exposeInMainWorld('rsa', Object.freeze(api));
