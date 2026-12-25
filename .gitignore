@@ -161,3 +161,6 @@ playwright-report/
 test-results/
 blob-report/
 *.tsbuildinfo
+
+# Window-truth helper binary (compiled from tools/winlist/winlist.swift on first use)
+tools/winlist/.bin/

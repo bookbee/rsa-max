@@ -168,6 +168,12 @@ Packaged builds also set Electron fuses (see the F5 plan):
 | Window truth | `tools/winlist` | Real positions and stacking from the OS window server, as in the spike: Swift on macOS, a small PowerShell/Win32 script on Windows (to be written) | End-to-end tests for F1 and F4 |
 | Manual | Dated records in `docs/verification/` | What automation can't do: real Google sign-in, drag-to-pin across displays, Spaces, Show Desktop, usability (M1), installs on clean machines | Before verifying each feature |
 
+**Window truth, details from F0-T11** (`tools/winlist/`, `e2e/helpers/winlist.ts`):
+- one output shape on both platforms: front-to-back order, OS window id, process, bounds, kept-on-top, and on macOS the layer (0 normal, 3 floating), on Windows the tool-window style and DPI;
+- macOS: `winlist.swift`, compiled into `tools/winlist/.bin` (gitignored) on first use; needs the Xcode command line tools, as the `macos-14` CI image has;
+- Windows: `winlist.ps1` calls the Win32 window APIs from PowerShell with per-monitor DPI awareness, skips windows on other virtual desktops, and reports physical pixels; the helper converts them with Electron's `screen.screenToDipRect`, which handles displays with different scaling; **not yet run** (no Windows machine or CI runner);
+- `settledWindowTruth` waits until two readings agree, because macOS reports in-between sizes for about a quarter of a second while a window opens.
+
 **Test controls (test builds only):**
 - `RSA_TEST_AUTH=1` selects the TestAuthProvider.
 - `RSA_MOCK_SCENARIO` sets the mock data's behaviour: `normal`, `slow`, `fail:<section>` or `stale`.
