@@ -1,6 +1,6 @@
 # F1: App shell, plan
 
-- Status: **Draft (gate 2)**, awaiting review, 2026-12-25
+- Status: **Approved (gate 2)**, 2026-12-25
 - Spec: [spec.md](spec.md) · Foundation: [PLAN-FOUNDATION.md](../../docs/PLAN-FOUNDATION.md)
 
 ## 1. Design

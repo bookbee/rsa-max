@@ -1,6 +1,6 @@
 # F4: Pin to desktop, plan
 
-- Status: **Draft (gate 2)**, awaiting review, 2026-12-25
+- Status: **Approved (gate 2)**, 2026-12-25
 - Spec: [spec.md](spec.md) · Foundation: [PLAN-FOUNDATION.md](../../docs/PLAN-FOUNDATION.md) · ADR: [0008](../../docs/adr/0008-versioned-widget-definition.md)
 - Spikes: [M4 memory](../../docs/spikes/M4-memory.md), [widget windows](../../docs/spikes/widget-windows.md). Much of this design was proven in `spikes/widget-windows`, and the plan reuses its rules.
 

@@ -1,6 +1,6 @@
 # F3: Welcome dashboard, plan
 
-- Status: **Draft (gate 2)**, awaiting review, 2026-12-25
+- Status: **Approved (gate 2)**, 2026-12-25
 - Spec: [spec.md](spec.md) · Foundation: [PLAN-FOUNDATION.md](../../docs/PLAN-FOUNDATION.md) · ADRs: [0006](../../docs/adr/0006-mock-data-only.md), [0007](../../docs/adr/0007-authprovider-gnomeclient-interfaces.md)
 
 ## 1. Design

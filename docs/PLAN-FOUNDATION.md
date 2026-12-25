@@ -1,6 +1,6 @@
 # RSA-max: plan foundation (shared by F1 to F5)
 
-- Status: **Draft (gate 2)**, awaiting review, 2026-12-25
+- Status: **Approved (gate 2)**, 2026-12-25
 - Inputs: [PRODUCT.md](PRODUCT.md), [ARCHITECTURE.md](ARCHITECTURE.md), [ADRs](adr/), [M4 memory spike](spikes/M4-memory.md), [widget-window spike](spikes/widget-windows.md)
 - Feature plans: [F1](../specs/F1-app-shell/plan.md), [F2](../specs/F2-google-sso/plan.md), [F3](../specs/F3-welcome-dashboard/plan.md), [F4](../specs/F4-pin-to-desktop/plan.md), [F5](../specs/F5-packaging/plan.md)
 

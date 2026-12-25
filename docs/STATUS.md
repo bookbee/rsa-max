@@ -1,17 +1,17 @@
 # RSA-max: status
 
-Last updated: 2026-12-25. Gate reached: **1 (Spec), approved 2026-12-25. Gate 2 (Plan) drafted 2026-12-25, awaiting review.**
+Last updated: 2026-12-25. Gate reached: **1 (Spec), approved 2026-12-25. Gate 2 (Plan) approved 2026-12-25.** Next: gate 3 (Tasks).
 
 ## Plans and spikes
 
 | Item | Status | Link |
 |---|---|---|
-| Plan foundation (toolchain, IPC, security, storage, tests) | Draft | [PLAN-FOUNDATION.md](PLAN-FOUNDATION.md) |
-| F1 plan | Draft | [plan.md](../specs/F1-app-shell/plan.md) |
-| F2 plan | Draft | [plan.md](../specs/F2-google-sso/plan.md) |
-| F3 plan | Draft | [plan.md](../specs/F3-welcome-dashboard/plan.md) |
-| F4 plan | Draft | [plan.md](../specs/F4-pin-to-desktop/plan.md) |
-| F5 plan | Draft | [plan.md](../specs/F5-packaging/plan.md) |
+| Plan foundation (toolchain, IPC, security, storage, tests) | Approved | [PLAN-FOUNDATION.md](PLAN-FOUNDATION.md) |
+| F1 plan | Approved | [plan.md](../specs/F1-app-shell/plan.md) |
+| F2 plan | Approved | [plan.md](../specs/F2-google-sso/plan.md) |
+| F3 plan | Approved | [plan.md](../specs/F3-welcome-dashboard/plan.md) |
+| F4 plan | Approved | [plan.md](../specs/F4-pin-to-desktop/plan.md) |
+| F5 plan | Approved | [plan.md](../specs/F5-packaging/plan.md) |
 | M4 memory spike | Done (macOS only) | [report](spikes/M4-memory.md) |
 | Widget-window spike | Done (macOS only; team checklist and two-display re-run open) | [report](spikes/widget-windows.md) |
 
