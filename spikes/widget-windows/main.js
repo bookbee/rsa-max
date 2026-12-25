@@ -219,7 +219,12 @@ async function addWidget(opts) {
   const win = await createWidget(opts);
   widgetsById.set(opts.id, win);
   const onChange = (ev) => { log(ev, { id: opts.id, bounds: win.getBounds(), display: screen.getDisplayMatching(win.getBounds()).id }); persist(); };
-  win.on('moved', () => onChange('widget-moved'));
+  win.on('moved', () => {
+    // F4-R5: a widget dropped across two displays moves fully onto the one holding most of it.
+    const placed = ensureVisible(win.getBounds(), displaysForPlacement());
+    if (placed.moved) { win.setBounds(placed.bounds); log('widget-snapped', { id: opts.id, to: placed.bounds, display: placed.displayId }); }
+    onChange('widget-moved');
+  });
   win.on('resized', () => onChange('widget-resized'));
   win.on('closed', () => { widgetsById.delete(opts.id); log('widget-closed', { id: opts.id }); persist(); });
   win.on('show', () => log('widget-show', { id: opts.id }));

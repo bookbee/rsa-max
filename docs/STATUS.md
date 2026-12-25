@@ -55,11 +55,11 @@ Legend. Spec: Draft, Approved, Changed (re-review needed). Build: Not started, I
 | F4: Pin to desktop | F4-R2 | Approved | Not started | None | RSA team |
 | F4: Pin to desktop | F4-R3 | Approved | Not started | None | RSA team |
 | F4: Pin to desktop | F4-R4 | Approved | Not started | None | RSA team |
-| F4: Pin to desktop | F4-R5 | Approved | Not started | None | RSA team |
+| F4: Pin to desktop | F4-R5 | Approved (changed 2026-12-25) | Not started | None | RSA team |
 | F4: Pin to desktop | F4-R6 | Approved | Not started | None | RSA team |
 | F4: Pin to desktop | F4-R7 | Approved | Not started | None | RSA team |
 | F4: Pin to desktop | F4-R8 | Approved | Not started | None | RSA team |
-| F4: Pin to desktop | F4-R9 | Approved | Not started | None | RSA team |
+| F4: Pin to desktop | F4-R9 | Approved (changed 2026-12-25) | Not started | None | RSA team |
 | F4: Pin to desktop | F4-R10 | Approved | Not started | None | RSA team |
 | F4: Pin to desktop | F4-R11 | Approved | Not started | None | RSA team |
 | F4: Pin to desktop | F4-R12 | Approved | Not started | None | RSA team |
@@ -91,7 +91,7 @@ Legend. Spec: Draft, Approved, Changed (re-review needed). Build: Not started, I
 | M2 Widgets restored after restart | 100% with unchanged displays | Not measured | None | RSA team |
 | M3 Cold start to dashboard, signed in | Under 5 s on reference hardware (PRODUCT.md §5.1) | Not measured | None | RSA team |
 | M4 Memory with 5 widgets | Under 600 MB total private memory | Spike only: 257 MB on macOS (M1 Pro 16 GB, unpackaged, indicative). Windows and the 8 GB Air are not measured | [M4 spike report](spikes/M4-memory.md) | RSA team |
-| M5 Acceptance criteria covered | 100% | 0 of 71 acceptance criteria covered | This file | RSA team |
+| M5 Acceptance criteria covered | 100% | 0 of 72 acceptance criteria covered | This file | RSA team |
 | M6 Tokens or secrets found | Zero | Not measured | None | RSA team |
 
 ## Installer size (F5-R10)

@@ -76,9 +76,9 @@ These are handed to the team with a checklist in the [spike README](../../spikes
 4. **macOS already pulls off-screen windows back on screen** (W7). Windows does not do this, so the app must keep its own restore rule (F4-R10) on both platforms.
 5. **Widget windows are created with `maximizable: false` and `fullscreenable: false`.** **Assumption (not verified):** without these, a double-click on a frameless window's drag area may zoom it on macOS, depending on the user's "double-click a window's title bar" setting. The double-click hands-on check is still open.
 
-## Proposal (needs approval: it changes the spec)
+## Decision (approved 2026-12-25)
 
-**A widget always sits fully on one display.** When a user drops a widget across two displays, the app moves it fully onto the display holding most of it, and saves that position. This matches what macOS does anyway and makes restores exact (M2). On Windows it is a small, consistent rule rather than a platform difference. It would change F4-R5 and F4-R9, and the placement rule's "keep straddling widgets unchanged" case.
+**A widget always sits fully on one display.** When a user drops a widget across two displays, the app moves it fully onto the display holding most of it, and saves that position. This matches what macOS does anyway and makes restores exact (M2). On Windows it is a small, consistent rule rather than a platform difference. F4-R5 and F4-R9 were changed and F4-AC23 added. The spike's placement rule (`lib/placement.js`) and unit tests were updated to match, and the instrumented app now applies the rule when a widget is dropped. After the change, all 14 unit tests pass, including new cases for straddling widgets and for applying the rule twice. The automated checks were re-run, but the external display had been disconnected by then, so that run covered one display only (11 checks: all pass except W3, not tested). The committed two-display results are from before the change. The change does not affect them, because every widget in that run sat fully on one display, but **re-run `npm run auto` with two displays connected** to confirm.
 
 ## Still to do
 

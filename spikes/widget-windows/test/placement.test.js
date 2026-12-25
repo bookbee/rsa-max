@@ -17,10 +17,25 @@ test('keeps a widget fully on one display unchanged', () => {
   assert.equal(r.displayId, 1);
 });
 
-test('keeps a widget straddling two displays unchanged (M2 with unchanged displays)', () => {
-  const r = ensureVisible(w(1450, 200), displays);
-  assert.equal(r.moved, false);
-  assert.deepEqual(r.bounds, w(1450, 200));
+test('moves a widget straddling two displays fully onto the one holding most of it (F4-R5)', () => {
+  // 1512 - 1358 = 154 px (70%) on display 1, 66 px on display 2.
+  const r = ensureVisible(w(1358, 200), displays);
+  assert.equal(r.moved, true);
+  assert.equal(r.displayId, 1);
+  assert.deepEqual(r.bounds, w(1512 - 220, 200));
+});
+
+test('moves a widget mostly on the second display onto that display (F4-R5)', () => {
+  const r = ensureVisible(w(1500, 200), displays);
+  assert.equal(r.displayId, 2);
+  assert.deepEqual(r.bounds, w(1512, 200));
+});
+
+test('applying the rule twice changes nothing more, so the saved position restores exactly (M2)', () => {
+  const once = ensureVisible(w(1358, 200), displays).bounds;
+  const twice = ensureVisible(once, displays);
+  assert.equal(twice.moved, false);
+  assert.deepEqual(twice.bounds, once);
 });
 
 test('moves a widget from a disconnected display onto the nearest one, keeping its size', () => {

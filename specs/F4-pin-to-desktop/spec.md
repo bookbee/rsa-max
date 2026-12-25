@@ -1,6 +1,6 @@
 # F4: Pin to desktop
 
-- Status: **Approved (gate 1)**, 2026-12-25
+- Status: **Approved (gate 1)**, 2026-12-25. Changed 2026-12-25 with approval: F4-R5, F4-R9 and F4-AC23 (widgets sit on one display), after the [widget-window spike](../../docs/spikes/widget-windows.md).
 - Related: ADR [0008](../../docs/adr/0008-versioned-widget-definition.md), [0003](../../docs/adr/0003-typed-validated-ipc.md); [ARCHITECTURE.md §3.3–3.4](../../docs/ARCHITECTURE.md#33-widget-definition-platform-neutral-and-placement-rsa-max-only); measures M1, M2, M4
 
 ## Problem
@@ -23,11 +23,11 @@ Business users want a few key numbers in view all day without switching to an ap
 | F4-R2 | A newly pinned widget appears at once, at a default size of `[PLACEHOLDER: 220×120]`, near the top-right of the display that holds the main window, offset so it does not exactly cover another widget. |
 | F4-R3 | Pinning a KPI that is already pinned does not create a duplicate. The existing widget comes to the front and is briefly highlighted. |
 | F4-R4 | A widget shows the KPI name, value, change and as-of time, with the same loading, error and stale states as the dashboard (F3-R5 to R7). |
-| F4-R5 | The user can move a widget by dragging it, and resize it between a minimum of `[PLACEHOLDER: 160×90]` and a maximum of `[PLACEHOLDER: 480×320]`. Its content adapts to the size. |
+| F4-R5 | The user can move a widget by dragging it, and resize it between a minimum of `[PLACEHOLDER: 160×90]` and a maximum of `[PLACEHOLDER: 480×320]`. Its content adapts to the size. A widget always sits fully on one display: when the user drops it across two displays, it moves fully onto the display that holds most of it (approved 2026-12-25). |
 | F4-R6 | Each widget refreshes automatically every 5 minutes, and is stale under the same rule as the dashboard (F3-R7). The user can refresh one widget from its context menu, and all widgets from the tray (F1-R7). |
 | F4-R7 | Each widget has a "Keep on top" setting that keeps it above normal windows. It is on by default (agreed 2026-12-25). |
 | F4-R8 | The user can close a widget from its context menu or a close control. Closing a widget unpins it. |
-| F4-R9 | Each widget's KPI, settings, position, size and keep-on-top state are saved whenever they change, and all of the user's widgets are restored on the next launch after the session is restored. |
+| F4-R9 | Each widget's KPI, settings, position, size and keep-on-top state are saved whenever they change, and all of the user's widgets are restored on the next launch after the session is restored. The saved position is always a position fully on one display (F4-R5). |
 | F4-R10 | If a widget's saved position is not visible on any connected display, it is moved onto the nearest visible display, at its saved size reduced if needed to fit. |
 | F4-R11 | Widgets do not add entries to the Windows taskbar or the macOS Dock, and do not appear as separate apps in Alt+Tab or Cmd+Tab. |
 | F4-R12 | Widgets follow the system light and dark appearance (F1-R8). |
@@ -67,11 +67,14 @@ Business users want a few key numbers in view all day without switching to an ap
 | F4-AC20 | M4 | **Given** a signed-in user with 5 widgets open, **when** total app memory is measured 60 s after the 5th widget opens, **then** it is under 600 MB on both reference machines. |
 | F4-AC21 | R20 | **Given** the dashboard, **when** the user drags a KPI tile and drops it on the desktop outside the main window, **then** a widget for that KPI appears at the drop point. **When** the drop is inside the main window, or the user presses Esc mid-drag, **then** no widget is created. *Automated where possible; manual on both platforms, including a drop on a second display.* |
 | F4-AC22 | R21 | **Given** 3 widgets are shown, **when** the user chooses Hide all widgets in the tray, **then** all 3 disappear; **when** they choose Show all widgets, **then** all 3 return in the same places. **Given** widgets are hidden, **when** the app restarts, **then** they are shown. |
+| F4-AC23 | R5, R9 | **Given** two displays, **when** the user drops a widget so that 70% of it is on display 1 and 30% on display 2, **then** it moves fully onto display 1, keeping its size; **when** the app restarts, **then** it is restored at that position (±2 px). |
 
 ## Edge cases
 
 - The display layout changes while widgets are open (monitor unplugged, resolution or scaling change, laptop lid closed).
 - Mixed DPI: moving a widget between a 100% and a 200% scaled display keeps its intended size.
+- A widget dropped exactly half on each display: it moves onto the display holding the larger part, and onto the display that already held it when the parts are equal. **Assumption:** to be confirmed in the F4 plan.
+- macOS with "Displays have separate Spaces" on (the default) moves straddling windows by itself; F4-R5 makes the app's behaviour the same on every platform and setting.
 - A widget dragged mostly off screen during a session.
 - macOS full-screen apps: widgets do not appear over them (F4-R19).
 - "Show Desktop" (Win+D, or the macOS gesture) may hide or move widgets aside. This is expected platform behaviour, not a defect, but it must be documented for users.

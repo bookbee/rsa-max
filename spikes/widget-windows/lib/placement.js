@@ -18,20 +18,18 @@ function distanceToRect(px, py, r) {
 }
 
 /**
- * Keeps saved bounds unchanged when the widget is fully inside the union of the
- * displays' work areas, including when it straddles two displays (so M2 holds).
- * Otherwise moves it fully onto the display it overlaps most, or the nearest one,
+ * A widget always sits fully on one display (F4-R5, approved 2026-12-25).
+ * Keeps the bounds unchanged when the widget is fully inside one display's work area.
+ * Otherwise moves it fully onto the display it overlaps most (straddling, partly off
+ * screen), or onto the nearest display when it overlaps none (display disconnected),
  * shrinking it only if it is larger than that display's work area.
  * @param {{x:number,y:number,width:number,height:number}} bounds
  * @param {{id:string|number, workArea:{x:number,y:number,width:number,height:number}}[]} displays
  */
 function ensureVisible(bounds, displays) {
   if (!displays.length) throw new Error('no displays');
-  const visible = displays.reduce((sum, d) => sum + area(intersect(bounds, d.workArea)), 0);
-  if (visible >= area(bounds)) {
-    const home = displays.reduce((best, d) => (area(intersect(bounds, d.workArea)) > area(intersect(bounds, best.workArea)) ? d : best));
-    return { bounds: { ...bounds }, displayId: home.id, moved: false };
-  }
+  const home = displays.find((d) => area(intersect(bounds, d.workArea)) >= area(bounds));
+  if (home) return { bounds: { ...bounds }, displayId: home.id, moved: false };
   let best = null;
   let bestArea = 0;
   for (const d of displays) {
