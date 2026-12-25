@@ -14,7 +14,7 @@ Can RSA-max stay under 600 MB total memory with 5 widget windows open (measure M
 - the sum of `ps` RSS for the same processes: a cross-check;
 - on macOS, `footprint` for the same processes: what Activity Monitor shows as "Memory".
 
-`run.mjs` runs each scenario 3 times and writes `results/summary.md`, `results/results.json` and the raw runs in `results/raw/`.
+`run.mjs` runs each scenario 3 times and writes `results/summary.md`, `results/results.json` and the raw runs in `results/raw/` (not committed; the raw runs of the recorded measurement are in git history at commit `4403803`).
 
 | Scenario | Purpose |
 |---|---|

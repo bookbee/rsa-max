@@ -1,7 +1,7 @@
 # RSA-max: foundation tasks (F0)
 
 - Status: **Approved (gate 3)**, 2026-12-25
-- Plan: [PLAN-FOUNDATION.md](PLAN-FOUNDATION.md) · Feature tasks: [F1](../specs/F1-app-shell/tasks.md), [F2](../specs/F2-google-sso/tasks.md), [F3](../specs/F3-welcome-dashboard/tasks.md), [F4](../specs/F4-pin-to-desktop/tasks.md), [F5](../specs/F5-packaging/tasks.md)
+- Plan: [F0 plan](plan.md) · Feature tasks: [F1](../F1-app-shell/tasks.md), [F2](../F2-google-sso/tasks.md), [F3](../F3-welcome-dashboard/tasks.md), [F4](../F4-pin-to-desktop/tasks.md), [F5](../F5-packaging/tasks.md)
 
 ## How tasks work (all task files)
 
@@ -13,7 +13,7 @@
   - the platforms actually run are stated;
   - STATUS.md is updated when the task completes a requirement.
 - **Blocked tasks** name what they're waiting for. Work continues on tasks that aren't blocked.
-- Before F0-T02, the only commands are the spikes' own. From F0-T02 on, the commands are those in [PLAN-FOUNDATION.md §9](PLAN-FOUNDATION.md#9-planned-commands).
+- Before F0-T02, the only commands are the spikes' own. From F0-T02 on, the commands are those in [F0 plan §9](plan.md#9-commands).
 
 ## Tasks
 

@@ -1,6 +1,6 @@
 # RSA-max: architecture
 
-Status: **Approved with gate 1**, 2026-12-25. Updated 2026-12-25 at gate 2: `WidgetApi` follows the [F4 plan](../specs/F4-pin-to-desktop/plan.md); channel lists and toolchain are in each plan and [PLAN-FOUNDATION.md](PLAN-FOUNDATION.md). This describes the shape of the system and its boundaries. The detailed design for each feature belongs in that feature's `plan.md` (gate 2).
+Status: **Approved with gate 1**, 2026-12-25. Updated 2026-12-25 at gate 2: `WidgetApi` follows the [F4 plan](../specs/F4-pin-to-desktop/plan.md); channel lists and toolchain are in each plan and [F0 plan](../specs/F0-foundation/plan.md). This describes the shape of the system and its boundaries. The detailed design for each feature belongs in that feature's `plan.md` (gate 2).
 
 Decisions referenced: [ADR-0001](adr/0001-electron-react-typescript-strict.md) to [ADR-0008](adr/0008-versioned-widget-definition.md).
 

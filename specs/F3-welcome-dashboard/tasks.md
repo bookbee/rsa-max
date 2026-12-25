@@ -1,7 +1,7 @@
 # F3: Welcome dashboard, tasks
 
 - Status: **Approved (gate 3)**, 2026-12-25
-- Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md) · Rules for all tasks: [TASKS-FOUNDATION.md](../../docs/TASKS-FOUNDATION.md#how-tasks-work-all-task-files)
+- Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md) · Rules for all tasks: [F0 tasks](../F0-foundation/tasks.md#how-tasks-work-all-task-files)
 - Branch: `feat/F3-welcome-dashboard` · Depends on: F0, F1, F2 (signed-in state)
 
 ### F3-T01: Data schemas, fixtures and the mock client

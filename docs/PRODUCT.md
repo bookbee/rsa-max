@@ -81,8 +81,8 @@ macOS 13 or later on Apple Silicon, and Windows 10 or 11 on x64. Intel Macs and 
 
 | Input | Used by | Placeholder |
 |---|---|---|
-| Google OAuth client (Desktop app type) | F2 | `[PLACEHOLDER: GOOGLE_CLIENT_ID]`, `[PLACEHOLDER: GOOGLE_CLIENT_SECRET]` |
-| Allowed company domain: a single Google Workspace domain (agreed 2026-12-25); the name is still needed | F2 | `[PLACEHOLDER: ALLOWED_DOMAIN]` |
+| Google OAuth client (Desktop app type) | F2 | `RSA_GOOGLE_CLIENT_ID`, `RSA_GOOGLE_CLIENT_SECRET` (see `.env.example`) |
+| Allowed company domain: a single Google Workspace domain (agreed 2026-12-25); the name is still needed | F2 | `RSA_ALLOWED_DOMAIN` `[PLACEHOLDER: ALLOWED_DOMAIN]` |
 | Apple Developer ID and Windows code-signing certificate (agreed 2026-12-25 that both will be available) | F5 | Supplied through build environment variables, never committed |
 | One or two sanitised sample Gnome responses | F3, mock data | `[PLACEHOLDER: Gnome sample responses]` |
 | The 3-4 KPIs for the welcome dashboard | F3, F4 | `[PLACEHOLDER: KPI list]` |

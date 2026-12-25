@@ -1,7 +1,7 @@
 # F5: Packaging, plan
 
 - Status: **Approved (gate 2)**, 2026-12-25
-- Spec: [spec.md](spec.md) · Foundation: [PLAN-FOUNDATION.md](../../docs/PLAN-FOUNDATION.md) (§1 toolchain, §4 fuses, §7 configuration)
+- Spec: [spec.md](spec.md) · Foundation: [F0 plan](../F0-foundation/plan.md) (§1 toolchain, §4 fuses, §7 configuration)
 
 ## 1. Design
 

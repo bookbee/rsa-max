@@ -2,7 +2,7 @@
 
 - Date: 2026-12-25
 - Gate: 2 (Plan), input to F4 planning
-- Code and raw data: [spikes/m4-memory/](../../spikes/m4-memory/) ([summary](../../spikes/m4-memory/results/summary.md), [raw runs](../../spikes/m4-memory/results/raw/))
+- Code and raw data: [spikes/m4-memory/](../../spikes/m4-memory/) ([summary](../../spikes/m4-memory/results/summary.md), [medians, min and max](../../spikes/m4-memory/results/results.json); the 15 raw runs are in git history at commit `4403803`)
 - Related: [PRODUCT.md M4](../PRODUCT.md#5-measures-of-success), [ADR-0008](../adr/0008-versioned-widget-definition.md) review note 1, F4-R13
 
 ## Question

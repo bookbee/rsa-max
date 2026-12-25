@@ -1,8 +1,8 @@
 # RSA-max: plan foundation (shared by F1 to F5)
 
 - Status: **Approved (gate 2)**, 2026-12-25
-- Inputs: [PRODUCT.md](PRODUCT.md), [ARCHITECTURE.md](ARCHITECTURE.md), [ADRs](adr/), [M4 memory spike](spikes/M4-memory.md), [widget-window spike](spikes/widget-windows.md)
-- Feature plans: [F1](../specs/F1-app-shell/plan.md), [F2](../specs/F2-google-sso/plan.md), [F3](../specs/F3-welcome-dashboard/plan.md), [F4](../specs/F4-pin-to-desktop/plan.md), [F5](../specs/F5-packaging/plan.md)
+- Inputs: [PRODUCT.md](../../docs/PRODUCT.md), [ARCHITECTURE.md](../../docs/ARCHITECTURE.md), [ADRs](../../docs/adr/), [M4 memory spike](../../docs/spikes/M4-memory.md), [widget-window spike](../../docs/spikes/widget-windows.md)
+- Feature plans: [F1](../F1-app-shell/plan.md), [F2](../F2-google-sso/plan.md), [F3](../F3-welcome-dashboard/plan.md), [F4](../F4-pin-to-desktop/plan.md), [F5](../F5-packaging/plan.md)
 
 This document holds the design every feature depends on: the toolchain, the repository layout, the IPC layer, window security, storage, logging, configuration and the test strategy. The feature plans refer to it instead of repeating it.
 
@@ -47,7 +47,7 @@ Nothing is installed yet. Versions are the latest that work together as of 2026-
 src/
   main/            main process: the trusted backend (ADR-0002)
     index.ts       composition root: picks AuthProvider and GnomeClient implementations
-    app/           lifecycle, single instance, menus, tray (F1)
+    app/           clock and launch switches (F0); lifecycle, single instance, menus, tray (F1)
     windows/       secure window factory; splash, main and widget windows (F1, F4)
     ipc/           channel registry, validation, sender checks (§3)
     auth/          AuthProvider, GoogleAuthProvider, TestAuthProvider, session store (F2)
@@ -66,6 +66,8 @@ src/
 test/              unit and integration tests (Vitest), mirroring src/
 e2e/               Playwright end-to-end tests against the built app
 tools/winlist/     test helpers that read real window positions from the OS (macOS, Windows)
+scripts/           build configuration check, Markdown link check
+.github/           CI workflow and Dependabot configuration
 docs/verification/ dated records of manual checks (M5)
 ```
 
@@ -120,7 +122,7 @@ Packaged builds also set Electron fuses (see the F5 plan):
 
 ## 5. Storage
 
-- **Location:** `app.getPath('userData')`, with the files listed in [ARCHITECTURE.md §5](ARCHITECTURE.md#5-storage-locations).
+- **Location:** `app.getPath('userData')`, with the files listed in [ARCHITECTURE.md §5](../../docs/ARCHITECTURE.md#5-storage-locations).
 - **Atomic writes:** write to `<file>.tmp`, then rename, so a crash never leaves a half-written file. This was proven in the widget spike.
 - **Debounced saving:** bursts of changes (dragging, resizing) are written once after 500 ms of quiet, and flushed on quit.
 - **Versioning:** every file has a version field. Pure, unit-tested migration functions upgrade old versions. A newer or unreadable file is renamed to `<file>.corrupt-<timestamp>`, logged, and replaced with defaults. The app never crashes on a bad file.
@@ -190,25 +192,9 @@ Packaged builds also set Electron fuses (see the F5 plan):
 
 Every acceptance criterion maps to at least one test or manual record (M5). Each feature plan lists the mapping.
 
-## 9. Planned commands
+## 9. Commands
 
-These go into CLAUDE.md once the project is scaffolded.
-
-```sh
-npm run dev                 # app with hot reload (test build, so the test provider is available)
-npm run build               # production bundles (stops if a Google variable is missing)
-npm run build:test          # test bundles (no Google variables needed; added in F0-T05)
-npm run check-env           # checks .env or the environment (added in F0-T05)
-npm run lint                # ESLint
-npm run typecheck           # tsc --noEmit for main, preload, renderer
-npm test                    # all unit and integration tests
-npx vitest run test/main/widgets/placement.test.ts   # one test file
-npx vitest run -t "restores keep-on-top"             # tests matching a name
-npm run test:e2e            # Playwright end-to-end tests against a test build
-npx playwright test e2e/f4-pin.spec.ts -g "duplicate" # one end-to-end test
-npm run package:mac         # signed .dmg (needs signing environment variables)
-npm run package:win         # Windows installer
-```
+The working commands are listed in [CLAUDE.md](../../CLAUDE.md#commands) and the [README](../../README.md#development). Still to come, in F5: `npm run package:mac` (signed .dmg) and `npm run package:win` (Windows installer).
 
 ## 10. Build order and dependencies between features
 

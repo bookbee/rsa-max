@@ -1,7 +1,7 @@
 # F2: Google SSO, tasks
 
 - Status: **Approved (gate 3)**, 2026-12-25
-- Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md) · Rules for all tasks: [TASKS-FOUNDATION.md](../../docs/TASKS-FOUNDATION.md#how-tasks-work-all-task-files)
+- Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md) · Rules for all tasks: [F0 tasks](../F0-foundation/tasks.md#how-tasks-work-all-task-files)
 - Branch: `feat/F2-google-sso` · Depends on: F0, F1
 
 ### F2-T01: Auth state, channels and the test provider

@@ -1,7 +1,7 @@
 # F1: App shell, tasks
 
 - Status: **Approved (gate 3)**, 2026-12-25
-- Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md) · Rules for all tasks: [TASKS-FOUNDATION.md](../../docs/TASKS-FOUNDATION.md#how-tasks-work-all-task-files)
+- Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md) · Rules for all tasks: [F0 tasks](../F0-foundation/tasks.md#how-tasks-work-all-task-files)
 - Branch: `feat/F1-app-shell` · Depends on: F0
 
 ### F1-T01: Main window and saved window state

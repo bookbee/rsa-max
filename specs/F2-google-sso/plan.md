@@ -1,7 +1,7 @@
 # F2: Google SSO, plan
 
 - Status: **Approved (gate 2)**, 2026-12-25
-- Spec: [spec.md](spec.md) · Foundation: [PLAN-FOUNDATION.md](../../docs/PLAN-FOUNDATION.md) · ADRs: [0004](../../docs/adr/0004-google-sso-pkce-loopback.md), [0005](../../docs/adr/0005-tokens-main-only-safestorage.md), [0007](../../docs/adr/0007-authprovider-gnomeclient-interfaces.md)
+- Spec: [spec.md](spec.md) · Foundation: [F0 plan](../F0-foundation/plan.md) · ADRs: [0004](../../docs/adr/0004-google-sso-pkce-loopback.md), [0005](../../docs/adr/0005-tokens-main-only-safestorage.md), [0007](../../docs/adr/0007-authprovider-gnomeclient-interfaces.md)
 
 ## 1. Design
 
