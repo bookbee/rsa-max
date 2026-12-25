@@ -6,9 +6,9 @@
 
 This document holds the design every feature depends on: the toolchain, the repository layout, the IPC layer, window security, storage, logging, configuration and the test strategy. The feature plans refer to it instead of repeating it.
 
-## 1. Toolchain and dependencies (proposed: approval needed)
+## 1. Toolchain and dependencies (approved 2026-12-25)
 
-Nothing is installed yet. Versions are the latest that work together as of 2026-12-25.
+Nothing is installed yet. Versions are the latest that work together as of 2026-12-25. All packages below, the build tool and Node 22 LTS were approved on 2026-12-25.
 
 ### Runtime dependencies (shipped in the app)
 
@@ -31,7 +31,7 @@ Nothing is installed yet. Versions are the latest that work together as of 2026-
 | eslint + typescript-eslint | 10.17.0, 8.77.0 | Linting with type-aware rules |
 | prettier | 3.10.3 | Formatting |
 
-**Build tool recommendation: electron-vite with electron-builder,** not Electron Forge with its Vite plugin. electron-builder gives us, without extra plugins: a per-user NSIS installer (F5-R2), DMG with notarisation (F5-R7), Azure Trusted Signing or a custom signing hook (keeping Windows signing pluggable, F5 open question 1), and Electron fuses. Forge would also work, but its Vite plugin is younger and Windows cloud signing needs more custom work.
+**Build tool: electron-vite with electron-builder (approved 2026-12-25),** not Electron Forge with its Vite plugin. electron-builder gives us, without extra plugins: a per-user NSIS installer (F5-R2), DMG with notarisation (F5-R7), Azure Trusted Signing or a custom signing hook (keeping Windows signing pluggable, F5 open question 1), and Electron fuses. Forge would also work, but its Vite plugin is younger and Windows cloud signing needs more custom work.
 
 **Not adding** (no dependency needed):
 - The chart in F3 is one line chart, so it is hand-written SVG.
@@ -39,7 +39,7 @@ Nothing is installed yet. Versions are the latest that work together as of 2026-
 - Logging is a small redacting file logger, not a logging library.
 - The OAuth flow uses `fetch`, Node's `http` and `crypto`, with no OAuth library.
 
-**Node.js 22.12 or later is required** (Vitest 5 and ESLint 10 need it; Electron's downloader warns on Node 20). This Mac has Node 20.20.2, so it needs upgrading. The repository will pin Node 22 in `.nvmrc` and `package.json` `engines`.
+**Node.js 22 LTS (22.12 or later) is required (approved 2026-12-25)** (Vitest 5 and ESLint 10 need it; Electron's downloader warns on Node 20). This Mac has Node 20.20.2, so it needs upgrading. The repository will pin Node 22 in `.nvmrc` and `package.json` `engines`.
 
 ## 2. Repository layout
 
@@ -192,8 +192,15 @@ npm run package:win         # Windows installer
 | Mock data shape differs from real Gnome | UI rework when Gnome arrives | Shape mocks from the sanitised samples once supplied; all data passes through zod schemas in one place |
 | Manual-only checks are skipped under time pressure | M5 not met | Each manual check has a dated template in `docs/verification/`; STATUS.md links each one |
 
-## 12. Decisions for you at the end of gate 2
+## 12. Gate 2 decisions (all approved 2026-12-25)
 
-1. Approve the dependencies in §1 (runtime and development).
-2. Approve electron-vite with electron-builder as the build tool.
-3. Agree to require Node 22.12 or later for development and CI.
+1. Runtime dependencies: React, zod, jose.
+2. Build tool: electron-vite with electron-builder.
+3. Development tools: Electron 45.8.2, TypeScript 6.0.3, Vitest, Playwright with axe, ESLint with typescript-eslint, Prettier.
+4. Node 22 LTS for development and CI.
+5. Widget sizes: 220×120 default, 160×90 to 480×320 (F4 spec updated).
+6. A drag preview while pinning by drag (F4 spec updated: F4-R20, F4-AC24).
+7. The packaged app reads `RSA_MOCK_SCENARIO` at launch for demos (F3).
+8. F5-AC8 for Windows: a valid signature and documented SmartScreen prompt (F5 spec updated).
+9. gitleaks in CI for secret scanning (F5-AC5). CI-only tool.
+10. The repository will be private in the company GitHub organisation, created before gate 4 (build). Owner: product owner. Nothing is pushed unless asked.

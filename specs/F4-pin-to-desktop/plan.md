@@ -21,7 +21,7 @@
 ### Widget window options (from the spike)
 
 - **Frame and controls:** `frame: false`, `resizable: true`, `maximizable: false`, `minimizable: false`, `fullscreenable: false`, `hasShadow: true`.
-- **Size:** default 220×120, minimum 160×90, maximum 480×320. These are proposed values to replace the spec placeholders, so the F4 spec is updated when they are approved.
+- **Size:** default 220×120, minimum 160×90, maximum 480×320 (approved 2026-12-25; spec updated).
 - **Taskbar and Dock (R11):** `skipTaskbar: true`, and `excludedFromShownWindowsMenu = true` on macOS. On Windows the window type is `'toolbar'`, which also keeps widgets out of Alt+Tab; this needs checking on Windows.
 - **Keep on top (R7):** `setAlwaysOnTop(on, 'floating')`. The spike confirmed macOS's floating layer (3) sits above normal windows.
 - **Spaces (R19):** `setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: false })` on macOS. The spike confirmed the Dock icon stays visible.
@@ -55,12 +55,16 @@ sequenceDiagram
 - **Duplicates (R3):** found by KPI ID. The existing widget comes to the front and briefly shows a highlight ring.
 - **Limit (R13):** enforced in the main process. `event:widgets:changed` lets the dashboard show "Pinned" on pinned tiles, and disable Pin with "Limit of 8 widgets reached" when full.
 
-### Drag-to-pin (R20): pointer capture, as chosen by the spike
+### Drag-to-pin (R20): pointer capture, as chosen by the spike, with a preview
 
 The spike found pointer capture accurate to within 1 px; HTML5 drag and drop was off by 89 px.
 
 1. `pointerdown` on a tile (not on its button), then `setPointerCapture`. Drag mode starts only after 6 px of movement, so clicks still work.
-2. During the drag: the tile shows a dragging style, and a hint reads "Release outside the window to pin". There is **no ghost preview window** in the PoC. Revisit after the M1 usability test.
+2. During the drag: the tile shows a dragging style, a hint reads "Release outside the window to pin", and a **preview window** follows the cursor (approved 2026-12-25):
+   - The renderer sends `widgets:dragPreview { phase: 'start', kpiId }` when drag mode starts, and `{ phase: 'end' }` on drop or cancel.
+   - The main process shows one reusable preview window: frameless, transparent, 70% opaque, `focusable: false`, `setIgnoreMouseEvents(true)` (so it never takes the pointer from the tile), Keep on top, created on the first drag and then kept hidden.
+   - While a drag is active, the main process moves the preview to `screen.getCursorScreenPoint()` about 60 times a second, using the same offset as the drop position, so the preview shows where the widget will land. The renderer sends no position messages.
+   - The preview hides at once on `end`, if the main window loses focus, or after 30 s without an `end` (safety net).
 3. `pointerup` outside the window's client area → `widgets:pinKpi { kpiId, at: { x: screenX, y: screenY } }`. Released inside, nothing happens.
 4. `Escape` or `pointercancel` cancels the drag. The spike logged 3 unexplained `pointercancel` events, which are treated as a cancel and logged, so the cause can be found.
 
@@ -106,6 +110,7 @@ The spike found pointer capture accurate to within 1 px; HTML5 drag and drop was
 |---|---|---|---|
 | `widgets:pinKpi` | Main window | `{ kpiId: string, at?: { x: number, y: number } }` | `{ ok: true, widgetId, created } \| { ok: false, code: 'limitReached' \| 'unknownKpi' }` |
 | `widgets:list` | Main window | `{}` | `{ widgets: { widgetId, kpiId }[], limit: 8 }` |
+| `widgets:dragPreview` | Main window | `{ phase: 'start', kpiId: string } \| { phase: 'end' }` | `{ ok: true }` |
 | `event:widgets:changed` | → main window | | `{ pinnedKpiIds: string[], count: number, limit: number }` |
 | `widget:get` | Widget | `{}` | `{ definition, alwaysOnTop }`, for the sender's own widget only |
 | `widget:refresh` | Widget | `{}` | `{ ok: true }` |
@@ -122,7 +127,8 @@ The spike found pointer capture accurate to within 1 px; HTML5 drag and drop was
 |---|---|
 | Windows behaviour is unknown: Alt+Tab, mixed-DPI `setBounds`, topmost against other apps | Port the window-list helper to Windows (`tools/winlist/winlist.ps1`, using `EnumWindows`, `GetWindowRect` and the topmost style) and run the spike checklist on the Windows reference laptop before building F4 |
 | Right-click doesn't reach drag regions on macOS | The ⋯ button is always available; check during the build, and if needed make only the title row a drag region |
-| Drag-to-pin isn't discoverable without a ghost preview (affects M1) | The hint text during a drag; the Pin button stays the main route; watch the M1 usability test |
+| The drag preview lags, flickers or blocks the drop on one platform (transparent windows and mixed DPI differ) | It ignores mouse events and can't take focus; the position comes from the OS cursor; test on both platforms early. If it misbehaves on one platform, it is switched off there and the hint alone remains |
+| Drag-to-pin is still not found by first-time users (M1) | Hint text plus the preview; the Pin button stays the main route; watch the M1 usability test |
 | Graphics-process memory outlier (M4 spike: 364 MB once) | A 30-minute soak test with 5 widgets, logging process memory every minute |
 | Many widgets refreshing at once on wake | Offset timers, plus at most 2 requests in flight in the data service |
 | Two-display automated checks not re-run after the rule change | Re-run `npm run auto` in the spike with both displays connected before F4 is built |
@@ -154,6 +160,7 @@ The spike found pointer capture accurate to within 1 px; HTML5 drag and drop was
 | F4-AC21 | Drag-to-pin onto each display; inside → none; Esc → none | Unit (drop position) + manual record (real drag) |
 | F4-AC22 | Hide all / Show all; restart shows them | E2E + winlist (as spike W5) |
 | F4-AC23 | Dropped 70/30 across displays → moves fully onto the first; restored there | Unit (placement) + manual record with two displays |
+| F4-AC24 | The preview follows the cursor across displays; disappears on drop and Esc; doesn't block the drop | Unit (preview offset, safety timeout) + E2E (`dragPreview` start and end show and hide the window, which ignores mouse events) + manual record (real drag, both platforms) |
 
 ## 5. Requirement traceability
 
@@ -176,11 +183,11 @@ The spike found pointer capture accurate to within 1 px; HTML5 drag and drop was
 - F4-R17 → widgets independent of the main window → F4-AC16
 - F4-R18 → double-click the value; menu Open RSA-max → F4-AC17
 - F4-R19 → `setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: false })` → F4-AC18
-- F4-R20 → `dragToPin.ts` (pointer capture), drop position → F4-AC21
+- F4-R20 → `dragToPin.ts` (pointer capture), drop position, drag preview window → F4-AC21, F4-AC24
 - F4-R21 → tray Hide all / Show all → F4-AC22
 
-## 6. Open items for review
+## 6. Decisions and open items
 
-1. **Widget sizes:** approve a default of 220×120, a minimum of 160×90 and a maximum of 480×320, replacing the spec placeholders. These are the sizes the spikes used.
-2. **No ghost preview** while dragging in the PoC, only a hint. Revisit after the M1 test.
-3. **Equal split:** a widget dropped exactly half on each display stays on the display it was on before the drag (the spec assumption).
+- 2026-12-25: **Widget sizes** approved: 220×120 default, 160×90 to 480×320.
+- 2026-12-25: **Drag preview** approved and added to the design (F4-R20, F4-AC24).
+- Open: **equal split.** A widget dropped exactly half on each display stays on the display it was on before the drag (the spec assumption). Confirm during the build.

@@ -57,7 +57,7 @@ flowchart LR
   - `fail-after-first` (the first load succeeds and later refreshes fail, for the stale-after-failure state);
   - `stale` (`asOf` 20 minutes old).
 
-  Test builds read this from the environment. For demos, see open item 1.
+  Every build reads this from the environment at launch, including the packaged app, so presenters can start a demo in a chosen state (approved 2026-12-25). The README documents it. In production builds it is the only switch kept; the test clock and test provider are removed.
 
 ### UI (R1–R4, R10–R14)
 
@@ -151,6 +151,6 @@ interface DashboardState {
 - F3-R13 → accessibility measures → F3-AC11
 - F3-R14 → responsive grid → F3-AC12
 
-## 6. Open items for review
+## 6. Decisions
 
-1. **Demo scenarios in the packaged build.** F3-R9 says the mock can simulate delay, errors and stale data "for tests and demos". I propose the packaged app also reads `RSA_MOCK_SCENARIO` from the environment, so a presenter can launch the app in a chosen state from the command line. This affects only mock data, not security, and adds no menu item. The alternative is a hidden menu, which would change F1's menu spec. Approve the environment variable?
+1. **Demo scenarios in the packaged build (approved 2026-12-25).** F3-R9 says the mock can simulate delay, errors and stale data "for tests and demos". I propose the packaged app also reads `RSA_MOCK_SCENARIO` from the environment, so a presenter can launch the app in a chosen state from the command line. This affects only mock data, not security, and adds no menu item.

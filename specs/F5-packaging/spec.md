@@ -1,6 +1,6 @@
 # F5: Packaging
 
-- Status: **Approved (gate 1)**, 2026-12-25
+- Status: **Approved (gate 1)**, 2026-12-25. Changed 2026-12-25 at gate 2 with approval: F5-AC8 for Windows (SmartScreen reputation).
 - Related: ADR [0001](../../docs/adr/0001-electron-react-typescript-strict.md), [0004](../../docs/adr/0004-google-sso-pkce-loopback.md), [0005](../../docs/adr/0005-tokens-main-only-safestorage.md)
 
 ## Problem
@@ -39,7 +39,7 @@ The PoC will be demonstrated to stakeholders on real Mac and Windows computers. 
 | F5-AC5 | R5 | **Given** the repository and its full git history, **when** a secret scan runs, **then** no OAuth client secret, token or private key is found, and `.env.example` lists every required variable with placeholder values. |
 | F5-AC6 | R5 | **Given** a required build variable is missing, **when** the build runs, **then** it fails with a message naming the missing variable. |
 | F5-AC7 | R6 | **Given** a clean checkout and the CI secrets set, **when** the CI workflow runs, **then** it produces a signed macOS `.dmg` and a signed Windows installer without manual steps, and no signing secret appears in the CI logs. |
-| F5-AC8 | R7 | **Given** the signed builds, **when** each is installed on a fresh demo machine, **then** it opens without Gatekeeper or SmartScreen warnings, and the platform's signature check (`codesign`/`spctl` on macOS, signature details on Windows) shows a valid signature and notarisation. |
+| F5-AC8 | R7 | **Given** the signed builds, **when** each is installed on a fresh demo machine, **then** on macOS it opens without a Gatekeeper warning and `codesign`/`spctl` show a valid signature and notarisation; on Windows the installer and app have a valid signature showing the company as publisher, and any SmartScreen prompt (shown until a new certificate builds reputation) is documented in the README with how to proceed (changed 2026-12-25). |
 | F5-AC9 | R8 | *Manual, both platforms.* **Given** an installed app, **when** it is uninstalled, **then** the app is gone, and the documented user-data folder can be removed by following the README. |
 | F5-AC10 | R9 | *Manual, both platforms.* **Given** a fresh machine, **when** the smoke check is run on the packaged build, **then** every step passes, and the result is recorded in STATUS.md with the date, platform and OS version. |
 | F5-AC11 | R10 | **Given** a CI build, **then** each installer's size is reported, recorded in STATUS.md, and flagged if it is over 150 MB. |

@@ -1,6 +1,6 @@
 # F4: Pin to desktop
 
-- Status: **Approved (gate 1)**, 2026-12-25. Changed 2026-12-25 with approval: F4-R5, F4-R9 and F4-AC23 (widgets sit on one display), after the [widget-window spike](../../docs/spikes/widget-windows.md).
+- Status: **Approved (gate 1)**, 2026-12-25. Changed 2026-12-25 with approval: F4-R5, F4-R9 and F4-AC23 (widgets sit on one display), after the [widget-window spike](../../docs/spikes/widget-windows.md). Changed 2026-12-25 at gate 2 with approval: widget sizes set (F4-R2, F4-R5); drag preview added (F4-R20, F4-AC24).
 - Related: ADR [0008](../../docs/adr/0008-versioned-widget-definition.md), [0003](../../docs/adr/0003-typed-validated-ipc.md); [ARCHITECTURE.md §3.3–3.4](../../docs/ARCHITECTURE.md#33-widget-definition-platform-neutral-and-placement-rsa-max-only); measures M1, M2, M4
 
 ## Problem
@@ -20,10 +20,10 @@ Business users want a few key numbers in view all day without switching to an ap
 | ID | Requirement |
 |---|---|
 | F4-R1 | The user can pin a KPI tile (only KPI tiles can be pinned) from the dashboard with its "Pin to desktop" action (F3-R10), reachable by pointer and keyboard, or by dragging the tile out of the main window (F4-R20). |
-| F4-R2 | A newly pinned widget appears at once, at a default size of `[PLACEHOLDER: 220×120]`, near the top-right of the display that holds the main window, offset so it does not exactly cover another widget. |
+| F4-R2 | A newly pinned widget appears at once, at a default size of 220×120, near the top-right of the display that holds the main window, offset so it does not exactly cover another widget. |
 | F4-R3 | Pinning a KPI that is already pinned does not create a duplicate. The existing widget comes to the front and is briefly highlighted. |
 | F4-R4 | A widget shows the KPI name, value, change and as-of time, with the same loading, error and stale states as the dashboard (F3-R5 to R7). |
-| F4-R5 | The user can move a widget by dragging it, and resize it between a minimum of `[PLACEHOLDER: 160×90]` and a maximum of `[PLACEHOLDER: 480×320]`. Its content adapts to the size. A widget always sits fully on one display: when the user drops it across two displays, it moves fully onto the display that holds most of it (approved 2026-12-25). |
+| F4-R5 | The user can move a widget by dragging it, and resize it between a minimum of 160×90 and a maximum of 480×320 (sizes approved 2026-12-25). Its content adapts to the size. A widget always sits fully on one display: when the user drops it across two displays, it moves fully onto the display that holds most of it (approved 2026-12-25). |
 | F4-R6 | Each widget refreshes automatically every 5 minutes, and is stale under the same rule as the dashboard (F3-R7). The user can refresh one widget from its context menu, and all widgets from the tray (F1-R7). |
 | F4-R7 | Each widget has a "Keep on top" setting that keeps it above normal windows. It is on by default (agreed 2026-12-25). |
 | F4-R8 | The user can close a widget from its context menu or a close control. Closing a widget unpins it. |
@@ -38,7 +38,7 @@ Business users want a few key numbers in view all day without switching to an ap
 | F4-R17 | Widgets remain visible and keep refreshing while the main window is closed (F1-R11). |
 | F4-R18 | From a widget, the user can open the main window (by double-click and from the context menu). |
 | F4-R19 | On macOS, widgets appear on every desktop Space but not over full-screen apps (agreed 2026-12-25). |
-| F4-R20 | The user can drag a KPI tile from the dashboard and drop it outside the main window to pin it. The new widget appears where it was dropped, kept fully on a visible display. Dropping inside the main window, or pressing Esc during the drag, pins nothing. The duplicate rule (F4-R3) and the limit (F4-R13) still apply. |
+| F4-R20 | The user can drag a KPI tile from the dashboard and drop it outside the main window to pin it. The new widget appears where it was dropped, kept fully on a visible display. Dropping inside the main window, or pressing Esc during the drag, pins nothing. The duplicate rule (F4-R3) and the limit (F4-R13) still apply. While the tile is dragged, a semi-transparent preview of the widget follows the cursor; it disappears when the tile is dropped or the drag is cancelled (approved 2026-12-25). |
 | F4-R21 | The tray or menu bar menu offers "Hide all widgets", which hides every widget without unpinning it, and "Show all widgets", which brings them back. Hidden widgets are shown again at the next launch. |
 
 ## Acceptance criteria
@@ -68,6 +68,7 @@ Business users want a few key numbers in view all day without switching to an ap
 | F4-AC21 | R20 | **Given** the dashboard, **when** the user drags a KPI tile and drops it on the desktop outside the main window, **then** a widget for that KPI appears at the drop point. **When** the drop is inside the main window, or the user presses Esc mid-drag, **then** no widget is created. *Automated where possible; manual on both platforms, including a drop on a second display.* |
 | F4-AC22 | R21 | **Given** 3 widgets are shown, **when** the user chooses Hide all widgets in the tray, **then** all 3 disappear; **when** they choose Show all widgets, **then** all 3 return in the same places. **Given** widgets are hidden, **when** the app restarts, **then** they are shown. |
 | F4-AC23 | R5, R9 | **Given** two displays, **when** the user drops a widget so that 70% of it is on display 1 and 30% on display 2, **then** it moves fully onto display 1, keeping its size; **when** the app restarts, **then** it is restored at that position (±2 px). |
+| F4-AC24 | R20 | **Given** the dashboard, **when** the user drags a KPI tile, **then** a preview of the widget follows the cursor, including onto another display, without stopping the drop from being detected; **when** the tile is dropped or Esc is pressed, **then** the preview disappears at once. |
 
 ## Edge cases
 
